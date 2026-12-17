@@ -67,19 +67,19 @@ Where the phone weight goes: pictures 1,290 KB, scripts 742 KB, fonts 205 KB, st
 
 ## 6. How the concept compares
 
-The concept was measured the same way (3 runs each, middle value), with the 3D pizza switched on, and with the 3D showcase and cart added on 17 December (version 4). It was measured on our own machine before going live, so the live numbers can move a little.
+The concept was measured the same way (3 runs each, middle value), with the 3D pizza switched on, and with the 3D showcase, the cart and the order page added on 17 December (version 5). The order page itself scored 90, 65 and 88 on a phone in three runs taken while the machine was busy; accessibility 100. It was measured on our own machine before going live, so the live numbers can move a little.
 
 | Measure | Current site | Concept |
 |---|---|---|
-| Performance, phone | 34 | 94 (runs: 97, 94, 86) |
-| Performance, computer | 43 | 99 (runs: 90, 99, 99) |
+| Performance, phone | 34 | 96 (runs: 92, 97, 96, 97, 94). Earlier the same day, while the test machine was busy with other work, runs came out at 67 to 84; the previous version dropped the same way in the same minutes, so that was the machine. |
+| Performance, computer | 43 | 99 (runs: 99, 92, 99) |
 | Accessibility | 96 phone, 93 computer | 100 on both |
 | Best practices | 79 phone, 78 computer | 100 on both |
 | SEO | 92 | 100 when search engines are allowed in. The concept is hidden from search on purpose, so as shipped it scores 63. |
 | Main content painted, phone | 7.0 s | 2.5 s |
 | Ready to use, phone | 15.5 s | 2.5 s |
-| Page frozen while loading, phone | 1,757 ms | 173 ms |
-| Page weight, phone | 2,779 KB, 150 files | 400 KB, 13 files. Lighthouse reported 262 KB because it does not count the 3D file; we added its 138 KB. |
+| Page frozen while loading, phone | 1,757 ms | 49 ms |
+| Page weight, phone | 2,779 KB, 150 files | 403 KB, 13 files. Lighthouse reported 265 KB because it does not count the 3D file; we added its 138 KB. |
 | Loading screen | About 6 seconds | None |
 | Taps to reach ordering, phone | 2 | 1 |
 

@@ -3,7 +3,7 @@
 A design concept for DerbyFlow. Not the restaurant's official site. Sample prices, stand-in photos.
 
 ## What is here
-- `site/` the page. `index.html` is written by `tools/page.py`; `styles.css`, `main.js`, `fonts/`, `img/`, `credits.html`.
+- `site/` the pages. `index.html` and `order.html` are written by `tools/page.py`; `order.js` runs the order page; `styles.css`, `main.js`, `fonts/`, `img/`, `credits.html`.
 - `site/js/` the 3D pizza: `scene.js` (small, page side), `scene-worker.js` (draws in the background), `scene-core.js` (same drawing on the page, for browsers that cannot draw in the background).
 - `tools/build/` the 3D source (`src/`) and `build.sh` to rebuild `site/js/`.
 - `tools/images.py` turns the stand-in photos into AVIF and WebP.
@@ -26,12 +26,12 @@ When a script or style file changes, raise the `?v=` number (in `tools/page.py`,
 - The 3D pauses when it is off screen or the tab is hidden, and steps down by itself if frames get slow.
 
 ## Cart
-The cart lives in the visitor's browser only (`localStorage`). Nothing is sent and nothing is charged. Checkout goes to the restaurant's order page. Menu, sizes and sample prices are in `tools/page.py` (`PIES`, `SIZES`, `PIE3D`, `DEALS`).
+The cart lives in the visitor's browser only (`localStorage`). Nothing is sent and nothing is charged. Checkout goes to `order.html` on this site: four steps (order, pickup or delivery, details, review) and then an animated tracker. It is a demonstration: no order is sent, no payment is taken, and what the visitor types is not stored. No link on the site goes to the restaurant's own domain. Menu, sizes and sample prices are in `tools/page.py` (`PIES`, `SIZES`, `PIE3D`, `DEALS`).
 
 ## Before it could go live for a real restaurant
 - The restaurant's own photos in place of the stand-ins (listed in `site/credits.html`).
 - The confirmed phone number: put it in `data-phone` on `<body>` and the Call buttons appear.
-- Connect the cart to the real ordering system (today Checkout only opens the order page; the items are not passed over).
+- Connect the order page to a real ordering and payment system (today placing an order only shows the tracker).
 - Real prices. Menu names, address, hours and the order link already come from grandslamvista.com.
 - DerbyFlow sign-up: the form `#join` has `data-derbyflow="rewards-signup"`; connect it and remove the demo message in `main.js`.
 - Allow search engines: change the robots line in `tools/page.py` and in `deploy/nginx.conf`.

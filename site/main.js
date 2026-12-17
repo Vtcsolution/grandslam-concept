@@ -61,6 +61,12 @@
     done.classList.toggle("is-bad", !ok);
   });
 
+  // club and catering forms: same idea, nothing is sent
+  doc.querySelectorAll("form[data-demo]").forEach(function (f) { f.addEventListener("submit", function (e) {
+    e.preventDefault(); var ph = f.querySelector('input[type="tel"]'), done = f.querySelector(".join__done"), ok = ph.value.replace(/\D/g, "").length >= 10;
+    ph.setAttribute("aria-invalid", String(!ok)); done.hidden = false; done.textContent = ok ? f.dataset.done : "Please enter a 10 digit mobile number."; done.classList.toggle("is-bad", !ok);
+  }); });
+
   // ---------- menu data, money ----------
   var DATA = {}; try { DATA = JSON.parse($("menuData").textContent); } catch (e) {}
   var money = function (n) { return "$" + n.toFixed(2); }, scene = null;
@@ -152,17 +158,19 @@
     picked = picked.filter(function (x) { return x !== k; }); if (on) picked.push(k); bill();
   }); });
 
+  function addCustom() {
+    var names = picked.map(function (k) { return DATA.topNames[k] || k; });
+    addLine("custom|" + picked.slice().sort().join("+"), "Your pizza", "Large \u00b7 " + (names.length ? names.join(", ") : "cheese only"), BASE + picked.length * EACH, 1);
+  }
   // ---------- every add, details and cart button on the page ----------
   doc.addEventListener("click", function (e) {
-    var a = e.target.closest("[data-add], [data-detail], [data-cart-open], [data-cart-close], #deckAdd, #buildAdd"); if (!a) return;
+    var a = e.target.closest("[data-add], [data-detail], [data-cart-open], [data-cart-close], [data-now], #deckAdd, #buildAdd"); if (!a) return;
+    if (a.hasAttribute("data-now")) { addCustom(); return; }       // adds this pizza, then the link goes on to the order page
     if (a.hasAttribute("data-cart-open")) { openCart(); return; }
     if (a.hasAttribute("data-cart-close")) { closeCart(); return; }
     e.preventDefault();
     if (a.id === "deckAdd") addItem(deck.id, deck.size, deck.qty);
-    else if (a.id === "buildAdd") {
-      var names = picked.map(function (k) { return DATA.topNames[k] || k; });
-      addLine("custom|" + picked.slice().sort().join("+"), "Your pizza", "Large \u00b7 " + (names.length ? names.join(", ") : "cheese only"), BASE + picked.length * EACH, 1);
-    }
+    else if (a.id === "buildAdd") addCustom();
     else if (a.dataset.add) addItem(a.dataset.add);
     else if (a.dataset.detail) { pick(a.dataset.detail); $("ondeck").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }
   });
@@ -176,7 +184,7 @@
   function start3d() {
     var hosts = { stage: $("gl"), deck: $("glDeck"), build: $("glBuild") }, stage = $("stage"), seen = { deck: false, build: false }, lastSeen = "";
     performance.mark("gs-load");
-    import("./js/scene.js?v=4").then(function (m) {
+    import("./js/scene.js?v=5").then(function (m) {
       if (!m.supported()) return;
       performance.mark("gs-init");
       return m.init({ host: hosts.stage, stage: stage, onStep: onStep, onFail: fallback, onReady: function () { root.classList.add("gl-on"); $("views").hidden = false; $("deckHint").hidden = false; performance.mark("gs-first-frame"); } });

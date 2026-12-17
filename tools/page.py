@@ -8,7 +8,7 @@ if "i-plus" not in SPRITE:
 if "i-minus" not in SPRITE:
     SPRITE = SPRITE.replace("</svg>", '  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>\n  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 10.500h10.300l2-7.500H7"/><circle cx="9.500" cy="19" r="1.400"/><circle cx="17" cy="19" r="1.400"/></symbol>\n  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 12.500h9l1-12.500M10 11v5M14 11v5"/></symbol>\n</svg>')
 BALL = re.search(r'<svg class="brand__ball".*?</svg>', old, re.S).group(0)
-ORDER = "https://grandslamvista.com/order/"; SITE = "https://grandslamvista.com"
+ORDER = "order.html"; REAL_ORDER = "https://grandslamvista.com/order/"; SITE = "https://grandslamvista.com"
 MAPS = "https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081"
 REVIEWS = "https://www.google.com/maps/search/?api=1&amp;query=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081"
 def i(n, c="i"): return f'<svg class="{c}" aria-hidden="true"><use href="#i-{n}"/></svg>'
@@ -61,9 +61,9 @@ TOPS = [("pepperoni", "Pepperoni"), ("sausage", "Sausage"), ("mushroom", "Mushro
 chips = "\n".join(f'          <button type="button" class="top" data-top="{k}" aria-pressed="{"true" if k == "pepperoni" else "false"}"><span class="top__dot top__dot--{k}" aria-hidden="true"></span>{n}<span class="top__plus" aria-hidden="true">{i("plus")}</span></button>' for k, n in TOPS)
 HOURS = [(1, "Mon", "11:00 am to 8:00 pm"), (2, "Tue", "11:00 am to 8:00 pm"), (3, "Wed", "11:00 am to 8:00 pm"), (4, "Thu", "11:00 am to 8:00 pm"), (5, "Fri", "11:00 am to 9:00 pm"), (6, "Sat", "11:00 am to 9:00 pm"), (0, "Sun", "11:00 am to 8:00 pm")]
 hours = "\n".join(f'          <tr data-day="{d}"><th scope="row">{n}</th><td>{t}</td></tr>' for d, n, t in HOURS)
-SCHEMA = {"@context": "https://schema.org", "@type": "Restaurant", "name": "Grand Slam Pizza", "url": SITE + "/", "servesCuisine": ["Pizza", "Chicago tavern style pizza", "Wings"], "priceRange": "$$",
+SCHEMA = {"@context": "https://schema.org", "@type": "Restaurant", "name": "Grand Slam Pizza", "servesCuisine": ["Pizza", "Chicago tavern style pizza", "Wings"], "priceRange": "$$",
   "address": {"@type": "PostalAddress", "streetAddress": "1910 Shadowridge Dr #101", "addressLocality": "Vista", "addressRegion": "CA", "postalCode": "92081", "addressCountry": "US"},
-  "hasMenu": SITE + "/menu/", "acceptsReservations": False, "potentialAction": {"@type": "OrderAction", "target": ORDER, "deliveryMethod": ["http://purl.org/goodrelations/v1#DeliveryModePickUp", "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]},
+  "acceptsReservations": False, "potentialAction": {"@type": "OrderAction", "target": "https://grandslam-concept.greatodeal.tech/order.html", "deliveryMethod": ["http://purl.org/goodrelations/v1#DeliveryModePickUp", "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"], "opens": "11:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "21:00"}]}
 ticker = "".join(f"<span>{t}</span>" for t in ["Hit a grand slam with every bite", "Chicago tavern style", "Handcrafted to order", "So good it's going, going, gone", "Cold draft beer"] * 2)
 html = f'''<!DOCTYPE html>
@@ -84,7 +84,7 @@ html = f'''<!DOCTYPE html>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-tall-480.avif 480w, img/stadium-tall-820.avif 820w" imagesizes="100vw" media="(max-width: 759px)">
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-720.avif 720w, img/stadium-1440.avif 1440w" imagesizes="100vw" media="(min-width: 760px)">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F3EEE4'/%3E%3Cpath d='M10 10c3 3 3 9 0 12M22 10c-3 3-3 9 0 12' fill='none' stroke='%23C8201A' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>/* decide before first paint whether this visitor gets the 3D pie or the still picture, so nothing jumps later */
 (function(){{try{{var d=document.documentElement,gl=!!window.WebGL2RenderingContext,n=navigator,
@@ -210,7 +210,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <ol class="cards">
 {cards}
     </ol>
-    <p class="sec__more"><a class="btn btn--navy" href="{SITE}/menu/">See the full menu{i("arrow")}</a><span class="fine">Sample prices. Photos are stand-ins until the restaurant's own are shot.</span></p>
+    <p class="sec__more"><a class="btn btn--navy" href="{ORDER}">Order from the menu{i("arrow")}</a><span class="fine">Sample prices. Photos are stand-ins until the restaurant's own are shot.</span></p>
   </div>
 </section>
 
@@ -276,7 +276,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
         <p class="bill__total"><span>Your pizza</span><b id="billTotal">$19.99</b></p>
       </div>
       <a class="btn btn--red btn--lg build__go" id="buildAdd" href="{ORDER}">{i("cart")}Add to cart</a>
-      <a class="build__now" href="{ORDER}">Or order this pizza now{i("arrow")}</a>
+      <a class="build__now" href="{ORDER}" data-now>Or order this pizza now{i("arrow")}</a>
       <p class="fine">Sample prices. You pick the same toppings on the order page.</p>
     </div>
   </div>
@@ -346,8 +346,15 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
       <li>{i("check")}<span>The official Benchwarmers Club T-shirt</span></li>
       <li>{i("check")}<span>Member events, deals and perks all year</span></li>
     </ul>
-    <a class="btn btn--line" href="{SITE}/benchwarmers/">Join the club{i("arrow")}</a>
-    <p class="fine fine--light">For guests 21 and over.</p>
+    <form class="join join--dark" data-demo data-done="You are on the Benchwarmers list. On the live site the club team would text you the next step." novalidate>
+      <label for="club-phone">Join the club: mobile number</label>
+      <div class="join__row">
+        <input id="club-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
+        <button class="btn btn--red" type="submit">Join the club</button>
+      </div>
+      <p class="join__done" role="status" hidden></p>
+    </form>
+    <p class="fine fine--light">For guests 21 and over. This concept form does not send your number anywhere.</p>
   </div>
 </section>
 
@@ -392,9 +399,15 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
         <li>{i("check")}<span>Pizza, wings and salads</span></li>
         <li>{i("gift")}<span>Fundraiser nights</span></li>
       </ul>
-      <div class="visit__btns">
-        <a class="btn btn--red" href="{SITE}/catering/">Request a catering quote</a>
-      </div>
+      <form class="join join--quote" data-demo data-done="Thanks. On the live site the catering team would call you back with a quote." novalidate>
+        <div class="join__two">
+          <div><label for="cat-heads">How many people</label><input id="cat-heads" name="heads" type="number" inputmode="numeric" min="5" placeholder="For example 25"></div>
+          <div><label for="cat-phone">Mobile number</label><input id="cat-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></div>
+        </div>
+        <button class="btn btn--red" type="submit">Request a catering quote</button>
+        <p class="join__done" role="status" hidden></p>
+        <p class="join__help">This concept form does not send anything.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -428,7 +441,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <footer class="cart__foot">
       <p class="cart__sum"><span>Subtotal</span><b id="cartSum">$0.00</b></p>
       <a class="btn btn--red btn--lg cart__go" id="cartGo" href="{ORDER}">{i("bag")}Checkout</a>
-      <p class="fine">Sample prices. This concept does not take payment: checkout continues on the restaurant's order page.</p>
+      <p class="fine">Sample prices. This concept does not take payment: you finish the order on the next page.</p>
       <button type="button" class="cart__clear" id="cartClear">Empty the cart</button>
     </footer>
   </div>
@@ -443,9 +456,184 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
   <a href="{MAPS}" rel="noopener">{i("pin")}Directions</a>
 </nav>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
 '''
 (ROOT / "site" / "index.html").write_text(html, encoding="utf-8", newline="\n")
+
+# ---------- order.html: the whole order happens here, on this site ----------
+HEADJS = re.search(r"<script>/\* decide before first paint.*?</script>", html, re.S).group(0)
+ICON = re.search(r'<link rel="icon"[^>]*>', html).group(0)
+quick = "\n".join(f'''          <li class="qa"><img src="img/{it["img"]}-420.webp" width="420" height="315" alt="" loading="lazy" decoding="async"><div><b>{it["name"]}</b><small>{("from $16.99" if "tops" in it else "$10.99")}</small></div><button type="button" class="btn btn--navy qa__add" data-add="{pid}">{i("plus")}Add<span class="sr"> {it["name"]}</span></button></li>''' for pid, it in DATA["items"].items() if "img" in it)
+quickdeals = "\n".join(f'''          <li class="qa qa--deal"><span class="qa__tix" aria-hidden="true">{i("star")}</span><div><b>{name}</b><small>${p}.99 &middot; {what}</small></div><button type="button" class="btn btn--navy qa__add" data-add="deal-{p}">{i("plus")}Add<span class="sr"> {name}</span></button></li>''' for who, hot, name, what, p in DEALS)
+order = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order online | Grand Slam Pizza concept</title>
+<meta name="description" content="Order Grand Slam Pizza for pickup or delivery. Concept page: no order is sent and nothing is charged.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=5">
+{ICON}
+{HEADJS}
+</head>
+<body class="opage">
+<a class="skip" href="#main">Skip to content</a>
+{SPRITE}
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="./">
+      {BALL}
+      <span class="brand__name">Grand Slam<span>Pizza &middot; Vista, CA</span><span class="sr">, home</span></span>
+    </a>
+    <a class="btn btn--line ohead__back" href="./#lineup">{i("menu")}Back to menu</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="ohero" aria-labelledby="ohero-h">
+  <div class="wrap ohero__in">
+    <div class="ohero__copy">
+      <p class="eyebrow" id="oEyebrow">Order online</p>
+      <h1 id="ohero-h">Step up to the&nbsp;plate</h1>
+      <p class="ohero__sub" id="oSub">Four quick steps. Pickup or delivery.</p>
+      <ol class="bases4" id="steps" aria-label="Order steps">
+        <li class="is-on" aria-current="step"><b>1</b><span>Your order</span></li>
+        <li><b>2</b><span>Pickup or delivery</span></li>
+        <li><b>3</b><span>Your details</span></li>
+        <li><b>4</b><span>Review</span></li>
+      </ol>
+    </div>
+    <div class="ohero__stage" id="oStage">
+      <picture class="ohero__still"><img src="img/pie-top-520.webp" srcset="img/pie-top-520.webp 520w, img/pie-top-900.webp 900w" sizes="(max-width: 759px) 60vw, 380px" width="900" height="900" alt="" decoding="async"></picture>
+      <div class="ohero__gl" id="glOrder" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap oflow" id="oflow">
+  <div class="osteps">
+    <!-- 1 -->
+    <section class="ostep is-on" data-step="0" aria-labelledby="s1-h">
+      <h2 id="s1-h">Your order</h2>
+      <p class="oempty" id="oEmpty">Nothing here yet. Add something below to start.</p>
+      <ul class="cart__list olist" id="oList"></ul>
+      <h3 class="oh3">Add to your order</h3>
+      <ul class="qas">
+{quick}
+{quickdeals}
+      </ul>
+      <p class="fine">Pizzas are added as Large. Change sizes, or build your own, on the <a href="./#ondeck">menu page</a>. Sample prices.</p>
+    </section>
+    <!-- 2 -->
+    <section class="ostep" data-step="1" aria-labelledby="s2-h" hidden>
+      <h2 id="s2-h">Pickup or delivery</h2>
+      <div class="ways2" role="radiogroup" aria-label="How do you want it">
+        <label class="way"><input type="radio" name="way" value="pickup" checked><span>{i("bag")}<b>Pickup</b><small>1910 Shadowridge Dr #101, Vista</small></span></label>
+        <label class="way"><input type="radio" name="way" value="delivery"><span>{i("truck")}<b>Delivery</b><small>Brought to your door</small></span></label>
+      </div>
+      <div class="ofield" id="addrBox" hidden>
+        <label for="oAddr">Delivery address</label>
+        <input id="oAddr" name="address" autocomplete="street-address" placeholder="Street and number">
+        <label for="oApt" class="ofield__2">Apartment, gate code (optional)</label>
+        <input id="oApt" name="apt" autocomplete="address-line2">
+        <p class="oerr" id="oAddrErr" hidden>Please enter the delivery address.</p>
+      </div>
+      <fieldset class="owhen">
+        <legend>When</legend>
+        <label class="when"><input type="radio" name="when" value="asap" checked><span><b>As soon as possible</b><small id="asapText">About 20 to 25 minutes</small></span></label>
+        <label class="when"><input type="radio" name="when" value="later"><span><b>Pick a time</b><small>Today or the next open day</small></span></label>
+        <div class="ofield" id="slotBox" hidden><label for="oSlot">Time</label><select id="oSlot"></select></div>
+      </fieldset>
+      <p class="fine">Sample times and fees, worked out from the listed opening hours.</p>
+    </section>
+    <!-- 3 -->
+    <section class="ostep" data-step="2" aria-labelledby="s3-h" hidden>
+      <h2 id="s3-h">Your details</h2>
+      <div class="ofield"><label for="oName">Name for the order</label><input id="oName" name="name" autocomplete="name" required><p class="oerr" id="oNameErr" hidden>Please enter a name.</p></div>
+      <div class="ofield"><label for="oPhone">Mobile number</label><input id="oPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="oerr" id="oPhoneErr" hidden>Please enter a 10 digit mobile number.</p></div>
+      <div class="ofield"><label for="oNote">Note for the kitchen (optional)</label><textarea id="oNote" name="note" rows="2" placeholder="Well done, light sauce, no onions..."></textarea></div>
+      <fieldset class="owhen">
+        <legend>Payment</legend>
+        <label class="when"><input type="radio" name="pay" value="counter" checked><span><b id="payCounter">Pay at the counter</b><small>Cash or card when you get your order</small></span></label>
+        <label class="when"><input type="radio" name="pay" value="card"><span><b>Pay now by card</b><small>On the live site the payment provider's secure card form opens here</small></span></label>
+      </fieldset>
+      <fieldset class="owhen" id="tipBox">
+        <legend>Tip</legend>
+        <div class="tips">
+          <label class="tip"><input type="radio" name="tip" value="0" checked><span>None</span></label>
+          <label class="tip"><input type="radio" name="tip" value="10"><span>10%</span></label>
+          <label class="tip"><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label class="tip"><input type="radio" name="tip" value="20"><span>20%</span></label>
+        </div>
+      </fieldset>
+      <p class="fine">This is a concept: what you type stays in this browser and is not sent anywhere.</p>
+    </section>
+    <!-- 4 -->
+    <section class="ostep" data-step="3" aria-labelledby="s4-h" hidden>
+      <h2 id="s4-h">Review and place your order</h2>
+      <dl class="orev" id="oRev"></dl>
+      <p class="fine">Concept only: placing the order shows the tracker, but no order is sent and nothing is charged.</p>
+    </section>
+    <div class="onav">
+      <button type="button" class="btn btn--line-dark" id="oBack" hidden>Back</button>
+      <button type="button" class="btn btn--red btn--lg" id="oNext">Continue{i("arrow")}</button>
+    </div>
+    <p class="oerr oerr--nav" id="oNavErr" role="alert" hidden></p>
+  </div>
+
+  <aside class="osum" aria-label="Order summary">
+    <h2>Summary</h2>
+    <ul class="osum__items" id="sumItems"></ul>
+    <dl class="osum__nums">
+      <div><dt>Subtotal</dt><dd id="sumSub">$0.00</dd></div>
+      <div id="sumFeeRow" hidden><dt>Delivery</dt><dd id="sumFee">$3.99</dd></div>
+      <div><dt>Estimated tax</dt><dd id="sumTax">$0.00</dd></div>
+      <div id="sumTipRow" hidden><dt>Tip</dt><dd id="sumTip">$0.00</dd></div>
+      <div class="osum__total"><dt>Total</dt><dd id="sumTotal">$0.00</dd></div>
+    </dl>
+    <p class="fine">Sample prices, tax and fees.</p>
+  </aside>
+</div>
+
+<!-- after the order is placed -->
+<section class="odone" id="oDone" hidden aria-labelledby="done-h">
+  <div class="wrap odone__in">
+    <p class="eyebrow">Order <span id="doneNo"></span></p>
+    <h2 id="done-h" tabindex="-1">You are on the board<span id="doneName"></span></h2>
+    <p class="odone__eta" id="doneEta"></p>
+    <div class="track" id="track" role="status" aria-live="polite">
+      <svg class="track__field" viewBox="0 0 300 300" aria-hidden="true">
+        <path class="track__grass" d="M150 30 270 150 150 270 30 150Z"/>
+        <path class="track__path" d="M150 270 270 150 150 30 30 150 150 270" pathLength="100"/>
+        <path class="track__run" id="trackRun" d="M150 270 270 150 150 30 30 150 150 270" pathLength="100"/>
+        <g class="track__bases"><rect x="138" y="258" width="24" height="24" transform="rotate(45 150 270)"/><rect x="258" y="138" width="24" height="24" transform="rotate(45 270 150)"/><rect x="138" y="18" width="24" height="24" transform="rotate(45 150 30)"/><rect x="18" y="138" width="24" height="24" transform="rotate(45 30 150)"/></g>
+        <circle class="track__ball" id="trackBall" r="9" cx="150" cy="270"/>
+      </svg>
+      <ol class="track__steps" id="trackSteps">
+        <li class="is-on"><b>Order in</b><span>The kitchen has your ticket</span></li>
+        <li><b>On the bench</b><span>Dough stretched, toppings on</span></li>
+        <li><b>In the oven</b><span>Baking until the cheese lets go</span></li>
+        <li><b id="trackLast">Ready for pickup</b><span id="trackLastSub">Come and get it</span></li>
+      </ol>
+    </div>
+    <dl class="orev orev--done" id="doneRev"></dl>
+    <p class="odone__act"><a class="btn btn--red btn--lg" href="./">{i("arrow")}Back to the home page</a><button type="button" class="btn btn--line" id="doneAgain">Start a new order</button></p>
+    <p class="fine">Concept only: the tracker is a demonstration at fast speed. No order was sent and nothing was charged.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot foot--mini"><div class="wrap"><p><b>Concept redesign by Greatodeal.</b> This is a design concept, not the official Grand Slam Pizza website. Sample prices, times and fees. Nothing typed here is sent anywhere.</p></div></footer>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="menuData">{json.dumps(DATA, ensure_ascii=False)}</script>
+<script src="order.js?v=5" defer></script>
+</body>
+</html>
+'''
+(ROOT / "site" / "order.html").write_text(order, encoding="utf-8", newline="\n")
 print("written", len(html) // 1024, "KB")

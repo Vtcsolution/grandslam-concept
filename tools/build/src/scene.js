@@ -4,7 +4,7 @@ const clamp = (x) => Math.min(1, Math.max(0, x));
 export function supported() { return !!(window.WebGL2RenderingContext || window.WebGLRenderingContext); }
 
 export async function init(opt) {
-  let host = null, mode = 'stage', seen = true, info = null, core = null, canvas = null, dead = false;
+  let host = null, mode = opt.mode || 'stage', seen = true, info = null, core = null, canvas = null, dead = false;
   const manual = typeof window.__gsNow === 'function';
   const newCanvas = () => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.className = 'gl'; return c; };
   const dims = () => ({ W: Math.max(1, host.clientWidth), H: Math.max(1, host.clientHeight), dpr: window.devicePixelRatio || 1, vw: window.innerWidth });
@@ -19,12 +19,12 @@ export async function init(opt) {
 
   // on the page itself: used for the capture tools, and where a worker cannot draw
   async function onPage() {
-    const m = await import('./scene-core.js?v=4');
+    const m = await import('./scene-core.js?v=5');
     return m.create(Object.assign(env(), { canvas, post: onMsg, clock: () => (typeof window.__gsNow === 'function' ? window.__gsNow() : null) }));
   }
   function inWorker() {
     return new Promise((done, bad) => {
-      const off = canvas.transferControlToOffscreen(), w = new Worker(new URL('./scene-worker.js?v=4', import.meta.url));
+      const off = canvas.transferControlToOffscreen(), w = new Worker(new URL('./scene-worker.js?v=5', import.meta.url));
       const send = (m) => w.postMessage(m); let up = false;
       w.onerror = () => { if (!up) bad(new Error('worker')); };
       w.onmessage = (e) => {

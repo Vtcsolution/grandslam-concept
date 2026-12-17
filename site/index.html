@@ -16,15 +16,15 @@
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-tall-480.avif 480w, img/stadium-tall-820.avif 820w" imagesizes="100vw" media="(max-width: 759px)">
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-720.avif 720w, img/stadium-1440.avif 1440w" imagesizes="100vw" media="(min-width: 760px)">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F3EEE4'/%3E%3Cpath d='M10 10c3 3 3 9 0 12M22 10c-3 3-3 9 0 12' fill='none' stroke='%23C8201A' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>/* decide before first paint whether this visitor gets the 3D pie or the still picture, so nothing jumps later */
 (function(){try{var d=document.documentElement,gl=!!window.WebGL2RenderingContext,n=navigator,
 low=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.connection&&n.connection.saveData);
 d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]still\b/.test(location.search)?" want3d":" still");}catch(e){document.documentElement.className+=" js still";}})();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Grand Slam Pizza","url":"https://grandslamvista.com/","servesCuisine":["Pizza","Chicago tavern style pizza","Wings"],"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"1910 Shadowridge Dr #101","addressLocality":"Vista","addressRegion":"CA","postalCode":"92081","addressCountry":"US"},"hasMenu":"https://grandslamvista.com/menu/","acceptsReservations":false,"potentialAction":{"@type":"OrderAction","target":"https://grandslamvista.com/order/","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModePickUp","http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"21:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Grand Slam Pizza","servesCuisine":["Pizza","Chicago tavern style pizza","Wings"],"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"1910 Shadowridge Dr #101","addressLocality":"Vista","addressRegion":"CA","postalCode":"92081","addressCountry":"US"},"acceptsReservations":false,"potentialAction":{"@type":"OrderAction","target":"https://grandslam-concept.greatodeal.tech/order.html","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModePickUp","http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"21:00"}]}</script>
 </head>
-<body data-phone="" data-order="https://grandslamvista.com/order/">
+<body data-phone="" data-order="order.html">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -72,7 +72,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     </nav>
     <div class="head__act">
       <a class="btn btn--ghost head__call" data-call hidden href="#visit"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Call to order</span></a>
-      <a class="btn btn--red" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+      <a class="btn btn--red" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
       <button class="cartbtn" type="button" data-cart-open aria-label="Open cart"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg><span class="cartbtn__n" data-cart-count hidden>0</span></button>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -103,7 +103,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h1 id="hero-h"><span class="ln"><span>Hit a</span></span><span class="ln"><span><em>grand slam</em></span></span><span class="ln"><span>with every bite.</span></span></h1>
           <p class="hero__lead">Chicago tavern style pizza, handcrafted to order and loaded to the edge. Pick it up, get it delivered, or bring the whole team in.</p>
           <div class="hero__cta">
-            <a class="btn btn--red btn--lg" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+            <a class="btn btn--red btn--lg" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
             <a class="btn btn--line btn--lg" href="#lineup">View Menu</a>
           </div>
           <ul class="hero__proof" aria-label="Good to know">
@@ -142,8 +142,8 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
 
 <div class="waysbar"><div class="wrap">
   <ul class="ways" aria-label="Ways to order">
-    <li><a href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Pickup</b>Order ahead, skip the line</span></a></li>
-    <li><a href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Delivery</b>Brought to your door</span></a></li>
+    <li><a href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Pickup</b>Order ahead, skip the line</span></a></li>
+    <li><a href="order.html"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Delivery</b>Brought to your door</span></a></li>
     <li><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><span><b>Dine in</b>Cold draft beer on tap</span></a></li>
   </ul>
 </div></div>
@@ -166,7 +166,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Grand Slam</h3>
           <p>Pepperoni, sausage, Canadian bacon and chorizo on house red sauce. The meat lover's pick.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--red">Meat lover's</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="grand-slam"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Grand Slam to cart</span></a><a class="card__go" href="#ondeck" data-detail="grand-slam">View in 3D<span class="sr">: Grand Slam</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="grand-slam"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Grand Slam to cart</span></a><a class="card__go" href="#ondeck" data-detail="grand-slam">View in 3D<span class="sr">: Grand Slam</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </li>
       <li class="card reveal" id="bases-loaded">
@@ -176,7 +176,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Bases Loaded</h3>
           <p>Pepperoni, sausage, Canadian bacon, mushroom, red onion and bell peppers. The full combo.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag ">Combo</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="bases-loaded"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Bases Loaded to cart</span></a><a class="card__go" href="#ondeck" data-detail="bases-loaded">View in 3D<span class="sr">: Bases Loaded</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="bases-loaded"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Bases Loaded to cart</span></a><a class="card__go" href="#ondeck" data-detail="bases-loaded">View in 3D<span class="sr">: Bases Loaded</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </li>
       <li class="card reveal" id="going-yard">
@@ -186,7 +186,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Going Yard</h3>
           <p>Mushrooms, red onion, garlic, bell peppers, tomato and black olive. Crisp and fresh.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--green">Vegetarian</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="going-yard"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Going Yard to cart</span></a><a class="card__go" href="#ondeck" data-detail="going-yard">View in 3D<span class="sr">: Going Yard</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="going-yard"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Going Yard to cart</span></a><a class="card__go" href="#ondeck" data-detail="going-yard">View in 3D<span class="sr">: Going Yard</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </li>
       <li class="card reveal" id="barn-burner">
@@ -196,7 +196,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Barn Burner</h3>
           <p>Buffalo sauce, chicken, jalape&ntilde;os, chorizo and red onion, finished with a buffalo drizzle.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--red">Spicy</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="barn-burner"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Barn Burner to cart</span></a><a class="card__go" href="#ondeck" data-detail="barn-burner">View in 3D<span class="sr">: Barn Burner</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="barn-burner"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Barn Burner to cart</span></a><a class="card__go" href="#ondeck" data-detail="barn-burner">View in 3D<span class="sr">: Barn Burner</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </li>
       <li class="card reveal" id="fowl-ball">
@@ -206,7 +206,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Fowl Ball</h3>
           <p>BBQ sauce base, chicken, red onion and mozzarella with a BBQ drizzle on top.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag ">BBQ chicken</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="fowl-ball"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Fowl Ball to cart</span></a><a class="card__go" href="#ondeck" data-detail="fowl-ball">View in 3D<span class="sr">: Fowl Ball</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="fowl-ball"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Fowl Ball to cart</span></a><a class="card__go" href="#ondeck" data-detail="fowl-ball">View in 3D<span class="sr">: Fowl Ball</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </li>
       <li class="card reveal" id="wings">
@@ -216,11 +216,11 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <h3>Wings by the Pound</h3>
           <p>Oven roasted plain or buffalo dry rub, with one dipping sauce. Built for sharing.</p>
           <p class="card__foot"><span class="price"><b>$10.99</b></span><span class="tag ">Side</span></p>
-          <p class="card__act"><a class="btn btn--navy card__add" href="https://grandslamvista.com/order/" data-add="wings"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Wings by the Pound to cart</span></a></p>
+          <p class="card__act"><a class="btn btn--navy card__add" href="order.html" data-add="wings"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add<span class="sr"> Wings by the Pound to cart</span></a></p>
         </div>
       </li>
     </ol>
-    <p class="sec__more"><a class="btn btn--navy" href="https://grandslamvista.com/menu/">See the full menu<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="fine">Sample prices. Photos are stand-ins until the restaurant's own are shot.</span></p>
+    <p class="sec__more"><a class="btn btn--navy" href="order.html">Order from the menu<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="fine">Sample prices. Photos are stand-ins until the restaurant's own are shot.</span></p>
   </div>
 </section>
 
@@ -266,7 +266,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
           <output id="deckQty" aria-live="polite">1</output>
           <button type="button" data-qty="1" aria-label="One more"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
         </div>
-        <a class="btn btn--red btn--lg deck__add" id="deckAdd" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Add to cart<b id="deckPrice">$24.99</b></a>
+        <a class="btn btn--red btn--lg deck__add" id="deckAdd" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Add to cart<b id="deckPrice">$24.99</b></a>
       </div>
       <p class="fine">Sample prices. The 3D pizza shows the main toppings, not every one.</p>
     </div>
@@ -298,8 +298,8 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
         <p class="bill__line"><span id="billTops">1 topping</span><span id="billTopsPrice">$2.00</span></p>
         <p class="bill__total"><span>Your pizza</span><b id="billTotal">$19.99</b></p>
       </div>
-      <a class="btn btn--red btn--lg build__go" id="buildAdd" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Add to cart</a>
-      <a class="build__now" href="https://grandslamvista.com/order/">Or order this pizza now<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--red btn--lg build__go" id="buildAdd" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Add to cart</a>
+      <a class="build__now" href="order.html" data-now>Or order this pizza now<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="fine">Sample prices. You pick the same toppings on the order page.</p>
     </div>
   </div>
@@ -316,19 +316,19 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <ul class="tickets" aria-label="Meal deals">
       <li class="ticket reveal">
         <div class="ticket__main"><p class="ticket__for">For two</p><h3>Double Play</h3><p>Small 2-topping pizza, 6 wings or 4 tenders, and 2 pints of select draft beer.</p></div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>29<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/" data-add="deal-29">Add<span class="sr"> Double Play to cart</span></a></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>29<sup>.99</sup></span><a class="ticket__go" href="order.html" data-add="deal-29">Add<span class="sr"> Double Play to cart</span></a></div>
       </li>
       <li class="ticket reveal">
         <div class="ticket__main"><p class="ticket__for">Family</p><h3>The 4-Bagger</h3><p>Medium 2-topping pizza, small garden salad, 4-piece garlic bread and 1 lb of spaghetti.</p></div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>39<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/" data-add="deal-39">Add<span class="sr"> The 4-Bagger to cart</span></a></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>39<sup>.99</sup></span><a class="ticket__go" href="order.html" data-add="deal-39">Add<span class="sr"> The 4-Bagger to cart</span></a></div>
       </li>
       <li class="ticket ticket--hot reveal">
         <div class="ticket__main"><p class="ticket__for">Kickoff</p><h3>Game Day</h3><p>Large 2-topping pizza, 8 wings or 6 tenders, and a pitcher of select draft beer.</p></div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>49<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/" data-add="deal-49">Add<span class="sr"> Game Day to cart</span></a></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>49<sup>.99</sup></span><a class="ticket__go" href="order.html" data-add="deal-49">Add<span class="sr"> Game Day to cart</span></a></div>
       </li>
       <li class="ticket reveal">
         <div class="ticket__main"><p class="ticket__for">The crew</p><h3>Watch Party Pack</h3><p>Two large 2-topping pizzas, large garden salad, and 12 wings or 8 tenders.</p></div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>69<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/" data-add="deal-69">Add<span class="sr"> Watch Party Pack to cart</span></a></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>69<sup>.99</sup></span><a class="ticket__go" href="order.html" data-add="deal-69">Add<span class="sr"> Watch Party Pack to cart</span></a></div>
       </li>
     </ul>
     <p class="fine fine--light">Sample prices. Beer for guests 21 and over.</p>
@@ -384,8 +384,15 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
       <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>The official Benchwarmers Club T-shirt</span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Member events, deals and perks all year</span></li>
     </ul>
-    <a class="btn btn--line" href="https://grandslamvista.com/benchwarmers/">Join the club<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <p class="fine fine--light">For guests 21 and over.</p>
+    <form class="join join--dark" data-demo data-done="You are on the Benchwarmers list. On the live site the club team would text you the next step." novalidate>
+      <label for="club-phone">Join the club: mobile number</label>
+      <div class="join__row">
+        <input id="club-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
+        <button class="btn btn--red" type="submit">Join the club</button>
+      </div>
+      <p class="join__done" role="status" hidden></p>
+    </form>
+    <p class="fine fine--light">For guests 21 and over. This concept form does not send your number anywhere.</p>
   </div>
 </section>
 
@@ -436,9 +443,15 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Pizza, wings and salads</span></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span>Fundraiser nights</span></li>
       </ul>
-      <div class="visit__btns">
-        <a class="btn btn--red" href="https://grandslamvista.com/catering/">Request a catering quote</a>
-      </div>
+      <form class="join join--quote" data-demo data-done="Thanks. On the live site the catering team would call you back with a quote." novalidate>
+        <div class="join__two">
+          <div><label for="cat-heads">How many people</label><input id="cat-heads" name="heads" type="number" inputmode="numeric" min="5" placeholder="For example 25"></div>
+          <div><label for="cat-phone">Mobile number</label><input id="cat-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></div>
+        </div>
+        <button class="btn btn--red" type="submit">Request a catering quote</button>
+        <p class="join__done" role="status" hidden></p>
+        <p class="join__help">This concept form does not send anything.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -454,7 +467,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <nav class="foot__nav" aria-label="Footer">
       <a href="#lineup">Menu</a><a href="#build">Build a pizza</a><a href="#deals">Deals</a><a href="#rewards">Rewards</a><a href="#catering">Catering</a><a href="#visit">Hours and location</a>
     </nav>
-    <a class="btn btn--red foot__cta" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+    <a class="btn btn--red foot__cta" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
   </div>
   <div class="wrap foot__legal">
     <p><b>Concept redesign by Greatodeal.</b> This is a design concept, not the official Grand Slam Pizza website. Address, hours and menu names come from grandslamvista.com; prices shown are sample prices. Photos are openly licensed stand-ins (<a href="credits.html">photo credits</a>).</p>
@@ -471,8 +484,8 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <ul class="cart__list" id="cartList"></ul>
     <footer class="cart__foot">
       <p class="cart__sum"><span>Subtotal</span><b id="cartSum">$0.00</b></p>
-      <a class="btn btn--red btn--lg cart__go" id="cartGo" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Checkout</a>
-      <p class="fine">Sample prices. This concept does not take payment: checkout continues on the restaurant's order page.</p>
+      <a class="btn btn--red btn--lg cart__go" id="cartGo" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Checkout</a>
+      <p class="fine">Sample prices. This concept does not take payment: you finish the order on the next page.</p>
       <button type="button" class="cart__clear" id="cartClear">Empty the cart</button>
     </footer>
   </div>
@@ -481,12 +494,12 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
 
 <!-- phones: the three things people came for, always in reach -->
 <nav class="dock" aria-label="Quick actions">
-  <a class="dock__main" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order</a>
+  <a class="dock__main" href="order.html"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order</a>
   <a data-call hidden href="#visit"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
   <a data-nocall href="#lineup"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
 </nav>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
