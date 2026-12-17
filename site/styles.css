@@ -108,7 +108,7 @@ h3 { font: 700 1.55rem/1.1 var(--cond); letter-spacing: .01em; text-transform: u
 
 .hero__plate { position: relative; width: min(86vw, 420px); margin: var(--s4) auto calc(var(--s7) * -1); }
 .plate { position: relative; border-radius: 50%; aspect-ratio: 1; box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 10px rgba(243, 238, 228, .07); }
-.plate__art { width: 100%; height: 100%; border-radius: 50%; transform: rotate(var(--spin, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.plate__art { width: 100%; height: 100%; transform: rotate(var(--spin, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .plate__note { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); width: max-content; max-width: 78%; background: rgba(7, 21, 40, .9); color: var(--cream); padding: 10px 14px; border-radius: 6px; font-size: .8rem; line-height: 1.35; text-align: center; border: 1px dashed rgba(243, 238, 228, .5); }
 .plate__note b { display: block; font: 700 .82rem/1.2 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--mustard); margin-bottom: 3px; }
 .stub { position: absolute; right: -6px; top: 2%; background: var(--cream); color: var(--navy); font: 400 1.05rem/1.05 var(--display); text-align: center; padding: 12px 16px 11px; transform: rotate(9deg); border-radius: 4px;
@@ -148,14 +148,12 @@ h3 { font: 700 1.55rem/1.1 var(--cond); letter-spacing: .01em; text-transform: u
 .slot--crust { background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .18) 0 2px, transparent 2.5px) 0 0 / 14px 14px, linear-gradient(135deg, #7a4a1c 0%, #b67a2a 60%, #d9a445 100%); }
 .slot--basil { background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .16) 0 2px, transparent 2.5px) 0 0 / 14px 14px, linear-gradient(135deg, #1f4a25 0%, #3f7a35 60%, #7fa23f 100%); }
 .slot--char { background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .13) 0 2px, transparent 2.5px) 0 0 / 14px 14px, linear-gradient(135deg, #2a1712 0%, #6b2317 60%, #a8381f 100%); }
-.card .slot { aspect-ratio: 16 / 10; }
+
 
 /* the lineup */
 .cards { display: grid; gap: var(--s5); counter-reset: none; }
 .card { background: var(--paper); border: 2px solid var(--navy); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 8px 0 var(--navy); }
-.card .slot { transition: filter .25s ease; }
-.card:hover .slot { filter: saturate(1.15) brightness(1.04); }
 .card__body { position: relative; padding: 26px var(--s5) var(--s5); display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card__no { position: absolute; right: 18px; top: -30px; width: 58px; height: 58px; border-radius: 50%; background: var(--navy); color: var(--cream); border: 3px solid var(--paper); display: grid; place-items: center; font: 400 1.5rem/1 var(--display); padding-bottom: 2px; }
 .card h3 { color: var(--navy); padding-right: 64px; }
@@ -168,12 +166,11 @@ h3 { font: 700 1.55rem/1.1 var(--cond); letter-spacing: .01em; text-transform: u
 .tag--green { background: #dbe9d5; color: #23521f; }
 
 /* deals: tickets */
-.deals { background: var(--navy) var(--stripe); color: var(--cream); }
+.deals { background: var(--navy) var(--stripe); color: var(--cream); padding-top: calc(var(--s8) + 40px); }
 .tickets { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 340px); gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 18px; margin: 0 -20px; scrollbar-width: thin; scrollbar-color: var(--mustard) transparent; }
 .ticket { scroll-snap-align: center; display: grid; grid-template-rows: 1fr auto; background: var(--cream); color: var(--ink); border-radius: 10px; position: relative; transition: transform .2s ease;
   -webkit-mask: radial-gradient(circle 11px at 0 calc(100% - 92px), transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - 92px), transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
   mask: radial-gradient(circle 11px at 0 calc(100% - 92px), transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - 92px), transparent 98%, #000) 100% 0 / 51% 100% no-repeat; }
-.ticket:hover { transform: translateY(-4px) rotate(-.6deg); }
 .ticket__main { padding: var(--s5) var(--s5) var(--s5); display: grid; gap: 8px; align-content: start; }
 .ticket__for { font: 700 .86rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--mustard-dark); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ticket__flag { background: var(--red); color: #fff; padding: 5px 7px 4px; border-radius: 3px; letter-spacing: .1em; }
@@ -292,21 +289,99 @@ h3 { font: 700 1.55rem/1.1 var(--cond); letter-spacing: .01em; text-transform: u
 .dock a:active { background: rgba(243, 238, 228, .12); }
 .dock .dock__main:active { background: var(--red-dark); }
 
-/* motion: small, and only when the visitor is fine with it */
+/* dishes: drawn stand-ins for the photos, cropped big and off-centre like a food shot */
+.dish { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.dish__art { position: absolute; width: 96%; height: auto; max-width: none; right: -16%; top: -34%; transition: transform .7s cubic-bezier(.2, .8, .2, 1); transform: rotate(var(--turn, 0deg)); }
+.card:nth-child(even) .dish__art { right: auto; left: -18%; top: -30%; }
+.card:hover .dish__art { transform: rotate(calc(var(--turn, 0deg) + 14deg)) scale(1.05); }
+.dish--navy { background: var(--navy) var(--stripe); }
+.dish--red { background: #a81b15 radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .1) 0 1.5px, transparent 2px) 0 0 / 12px 12px; }
+.dish--cream { background: #efe6d3 conic-gradient(rgba(200, 32, 26, .14) 25%, transparent 0 50%, rgba(200, 32, 26, .14) 0 75%, transparent 0) 0 0 / 34px 34px; }
+.dish--tall { aspect-ratio: 4 / 5; border-radius: 10px; width: 100%; border: 2px solid var(--navy); box-shadow: 8px 8px 0 var(--navy); }
+.dish__art.dish__art--table { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.dish--tall:hover .dish__art--table { transform: scale(1.1) rotate(-1.5deg); }
+.dish .slot__tag { left: 12px; top: 12px; z-index: 2; }
+.dish__note { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: grid; gap: 3px; max-width: 62%; background: rgba(7, 21, 40, .88); color: var(--cream); padding: 8px 10px; border-radius: 5px; border: 1px dashed rgba(243, 238, 228, .45); }
+.dish__note .slot__what { font-size: .84rem; text-shadow: none; }
+.dish__note .slot__size { font-size: .74rem; color: var(--mustard); }
+.card:nth-child(even) .dish__note, .card:nth-child(even) .dish .slot__tag { left: auto; right: 12px; }
+.card__no { transition: background-color .2s ease, transform .4s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .card__no { background: var(--red); transform: rotate(360deg); }
+
+/* hero: more depth */
+.ghost { display: none; position: absolute; left: -2vw; bottom: 8%; margin: 0; font: 400 46vw/0.8 var(--display); color: transparent; -webkit-text-stroke: 2px rgba(243, 238, 228, .06); letter-spacing: -.02em; pointer-events: none; user-select: none; transform: translateY(var(--drift, 0px)); white-space: nowrap; }
+.hero__in, .hero > .wrap { position: relative; z-index: 1; }
+h1 .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+h1 .ln > span { display: block; }
+.plate__art { overflow: visible; }
+.plate { box-shadow: none; }
+.plate::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 40px 70px rgba(0, 0, 0, .55); }
+.plate__art { position: relative; will-change: transform; }
+.plate__slice { transform: translate(var(--pull, 0px), var(--pull, 0px)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.plate:hover .plate__slice { transform: translate(26px, 26px); }
+.plate__note { bottom: 6%; }
+
+/* running band */
+.ticker { background: var(--red); color: #fff; overflow: hidden; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+.ticker__run { display: flex; width: max-content; padding: 13px 0 12px; font: 400 1.15rem/1 var(--display); letter-spacing: .02em; white-space: nowrap; }
+.ticker__run span { display: inline-flex; align-items: center; padding: 0 22px; }
+.ticker__run span::after { content: ""; width: 12px; height: 12px; margin-left: 44px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3.5px var(--cream); }
+
+/* pennants over the deals */
+.deals { position: relative; }
+.bunting { position: absolute; left: 0; right: 0; top: 0; height: 40px; overflow: hidden; }
+.bunting svg { width: 100%; height: 100%; min-width: 900px; transform-origin: 50% 0; }
+
+/* small things that move */
+.progress { position: fixed; left: 0; top: 0; z-index: 60; height: 3px; width: 100%; background: var(--mustard); transform: scaleX(0); transform-origin: 0 50%; }
+.head { transition: box-shadow .25s ease; }
+.head.is-stuck { box-shadow: 0 10px 30px rgba(4, 12, 24, .45); }
+.btn--red { position: relative; overflow: hidden; }
+.btn--red::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-18deg); }
+.eyebrow::before { transform-origin: 0 50%; }
+.ticket__stub { transition: transform .3s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 0; }
+.ticket:hover .ticket__stub { transform: translateY(3px) rotate(.8deg); }
+.ticket:hover { transform: translateY(-6px) rotate(-.8deg); }
+.innings li { transition: background-color .3s ease, color .3s ease; }
+.map__pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
+
+/* motion: every moving thing lives here, and only runs when the visitor is fine with it */
 .reveal { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
+  .js .ticket.reveal { transform: translateY(30px) rotate(2.5deg); }
   .js .reveal.is-in { opacity: 1; transform: none; }
-  .hero__copy > * { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
-  .hero__copy > :nth-child(2) { animation-delay: .06s; } .hero__copy > :nth-child(3) { animation-delay: .12s; }
-  .hero__copy > :nth-child(4) { animation-delay: .18s; } .hero__copy > :nth-child(5) { animation-delay: .24s; }
-  .plate { animation: plate .9s cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-  @keyframes plate { from { opacity: 0; transform: scale(.92) rotate(-14deg); } }
+  .js .sec__head > * { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .js .sec__head.is-in > * { opacity: 1; transform: none; }
+  .js .sec__head.is-in > :nth-child(2) { transition-delay: .08s; } .js .sec__head.is-in > :nth-child(3) { transition-delay: .16s; }
+  .js .sec__head .eyebrow::before { transform: scaleX(0); transition: transform .6s cubic-bezier(.2, .8, .2, 1) .25s; }
+  .js .sec__head.is-in .eyebrow::before { transform: none; }
+  h1 .ln > span { animation: line .8s cubic-bezier(.2, .8, .2, 1) both; }
+  h1 .ln:nth-child(2) > span { animation-delay: .1s; } h1 .ln:nth-child(3) > span { animation-delay: .2s; }
+  .kicker, .hero__lead, .hero__cta, .hero__proof { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .hero__lead { animation-delay: .32s; } .hero__cta { animation-delay: .42s; } .hero__proof { animation-delay: .52s; }
+  .plate { animation: plate 1.1s cubic-bezier(.2, .8, .2, 1) both .1s; }
+  .stub { animation: stub .7s cubic-bezier(.3, 1.6, .5, 1) both .9s; }
+  .ways { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both .6s; }
+  .ticker.is-on .ticker__run { animation: run 38s linear infinite; will-change: transform; }
+  .ticker:hover .ticker__run { animation-play-state: paused; }
+  .btn--red:hover::after { animation: shine .7s ease; }
+  .dock { animation: dock .6s cubic-bezier(.2, .8, .2, 1) both .8s; }
+  .map.is-in .map__pin { animation: drop .7s cubic-bezier(.3, 1.5, .5, 1) both .2s; }
+  .map.is-in .map__pulse { animation: pulse 2.2s ease-out 3 1s; }
+  @keyframes line { from { transform: translateY(105%) rotate(3deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes plate { from { opacity: 0; transform: scale(.8) rotate(-70deg); } }
+  @keyframes stub { from { opacity: 0; transform: rotate(-12deg) scale(.6); } }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @keyframes shine { to { left: 130%; } }
+  @keyframes dock { from { transform: translateY(110%); } }
+  @keyframes drop { from { opacity: 0; transform: translate(330px, 150px); } }
+  @keyframes pulse { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(4.5); } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* ---------- 480 and up ---------- */
@@ -328,10 +403,14 @@ h3 { font: 700 1.55rem/1.1 var(--cond); letter-spacing: .01em; text-transform: u
   .hero__plate { width: min(40vw, 520px); margin: 0 -20px 0 auto; }
   .stub { right: 8%; }
   .ways { grid-template-columns: repeat(3, 1fr); margin-top: var(--s8); }
+  .ghost { display: block; font-size: 34vw; bottom: 14%; }
+  .ticker__run { font-size: 1.35rem; padding: 16px 0 15px; }
+  .bunting { height: 52px; }
   .ways li + li { border-top: 0; border-left: 2px solid var(--navy); }
   .ways a { padding: 20px 22px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .card .slot { aspect-ratio: 4 / 3; }
+  .card .dish { aspect-ratio: 4 / 3; }
+  .dish__art { width: 104%; top: -38%; }
   .tickets { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); overflow: visible; margin: 0; padding: 0; }
   .quotes { grid-template-columns: repeat(2, 1fr); }
   .quote--big { grid-column: 1 / -1; }

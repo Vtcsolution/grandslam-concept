@@ -52,3 +52,18 @@ One accent does the work: red means "order". It is not used for decoration next 
 - Phones first. A fixed bottom bar with Order, Call, Directions.
 - Every photo is a marked slot with the shot, crop and size written on it.
 - No emoji, no stock gradients, no carousel in the hero.
+
+## Motion
+
+Movement is there to guide the eye, not to decorate. Every one is switched off for visitors who ask their device for less motion.
+
+- Headline lines rise in one after another; the hero pizza turns into place and one slice slides out.
+- The pizza keeps turning slowly as you scroll; a thin line on top shows how far down the page you are.
+- A running red band under the hero repeats the house lines. It stops when the mouse is on it and when it is off screen.
+- Cards and tickets rise in one after another as they are reached; a card's dish turns on hover; a ticket tilts.
+- The rewards scorecard fills inning by inning and the points count up when it is first seen.
+- The map pin drops in and pulses three times.
+
+## Pictures
+
+Until the real photos arrive, each photo slot holds a flat drawn dish in the brand colours, still marked "Photo slot" with the shot and size. They are stand-ins, drawn by us, not the restaurant's photos.

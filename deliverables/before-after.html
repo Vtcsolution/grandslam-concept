@@ -19,9 +19,9 @@ td:first-child { font: 400 12pt/1.1 "Alfa Slab One"; color: #c8201a; } td:nth-ch
   <div>
     <p class="lead">The current site has the brand and the content. What it lacks is order: on a phone, the first screen sells rewards before food, and the page is slow. The concept keeps the brand and fixes the order.</p>
     <dl class="nums">
-      <div class="num"><dt>Phone speed score</dt><dd>37 → 98<small>Lighthouse performance</small></dd></div>
-      <div class="num"><dt>Files loaded</dt><dd>148 → 9<small>requests on first load</small></dd></div>
-      <div class="num"><dt>Largest paint</dt><dd>6.2 s → 2.1 s<small>simulated slow 4G phone</small></dd></div>
+      <div class="num"><dt>Main content shows in</dt><dd>6.2 s → 2.6 s<small>simulated slow 4G phone</small></dd></div>
+      <div class="num"><dt>Files loaded</dt><dd>148 → 14<small>requests on first load</small></dd></div>
+      <div class="num"><dt>Accessibility</dt><dd>96 → 100<small>Lighthouse score</small></dd></div>
     </dl>
   </div>
   <figure class="shot"><img src="before-phone.jpg" alt="Current site, first screen on a phone"><figcaption>Before · first screen</figcaption></figure>
@@ -33,10 +33,10 @@ td:first-child { font: 400 12pt/1.1 "Alfa Slab One"; color: #c8201a; } td:nth-ch
 <tr><td>1</td><td><b>No clear first message.</b> The hero is a rotating slider. On a phone the first slide is a rewards offer; the food promise and Order Online are on a later slide.</td><td>One fixed hero: a food promise, <b>Order Online</b> as the single red action, View Menu as the second. Nothing rotates.</td></tr>
 <tr><td>2</td><td><b>Ordering on a phone takes effort.</b> No always-visible order button; Order Now sits inside the menu.</td><td>A fixed bottom bar with <b>Order, Call, Directions</b>, always in thumb reach. Every button is 48px tall or more.</td></tr>
 <tr><td>3</td><td><b>Loyalty is loud but unclear.</b> Rewards appears as two slides, a top banner, a section and a pop-up, each with different wording.</td><td>One rewards block with one offer, three perks and a one-field sign-up, shown as a scorecard. Built to plug into <b>DerbyFlow</b> (form hook in place).</td></tr>
-<tr><td>4</td><td><b>Slow on phones.</b> 148 files, about 770 KB of scripts and 8 font families. Performance score 37.</td><td>Static page: 9 files, 188 KB in total, fonts hosted with the site, 5 KB of script. Performance score 98, accessibility 100.</td></tr>
+<tr><td>4</td><td><b>Slow on phones.</b> 148 files, about 770 KB of scripts and 8 font families. Performance score 37.</td><td>Static page: 16 files, 333 KB in total, fonts hosted with the site, 7 KB of script. Main content shows in 2.6 s against 6.2 s. Accessibility 100.</td></tr>
 <tr><td>5</td><td><b>Flat hierarchy.</b> 86 second-level headings on the homepage and many type styles competing, so nothing leads the eye.</td><td>One H1, one H2 per section, three type families with fixed jobs (signage, labels, body) and one spacing scale.</td></tr>
 <tr><td>6</td><td><b>Basics are missing from the homepage.</b> No tap-to-call number, no opening hours and no address in the page text.</td><td>"Open now until 10 pm" in the top strip (worked out live), a hours table with today marked, tap-to-call and directions.</td></tr>
 <tr><td>7</td><td><b>The brand idea stops at the artwork.</b> The baseball theme is in the pictures, but the deal and menu cards are standard boxes.</td><td>The brand idea is built into the layout: a numbered <b>Lineup</b>, deals as <b>ticket stubs</b>, hours as a line score, pinstripes instead of gradients.</td></tr>
 </tbody></table>
-<p class="foot">Numbers measured on 17 December 2026 with Lighthouse (phone settings, one run each, from our office connection); they will vary a little from run to run. "Before" is grandslamvista.com as it was that day. The concept uses sample prices, sample hours and marked photo slots; it is a design concept by Greatodeal, not the restaurant's official site.</p>
+<p class="foot">Numbers measured on 17 December 2026 with Lighthouse (phone settings, from our office connection); they will vary a little from run to run. "Before" is grandslamvista.com as it was that day. The concept uses sample prices, sample hours and marked photo slots; it is a design concept by Greatodeal, not the restaurant's official site.</p>
 </div></body></html>

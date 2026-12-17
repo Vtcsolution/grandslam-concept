@@ -36,25 +36,69 @@
     }
   } catch (e) { /* the plain hours stay as written */ }
 
-  // things rise in as they are reached
-  var items = document.querySelectorAll(".reveal");
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // numbers count up once, when they are first seen
+  function countUp(el) {
+    var to = Number(el.dataset.count), t0 = null;
+    if (calm || !to) return;
+    el.textContent = "0";
+    requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t;
+      var x = Math.min(1, (t - t0) / 1100);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - x, 3)));
+      if (x < 1) requestAnimationFrame(step);
+    });
+  }
+
+  // things rise in as they are reached; each card gets its own small turn and delay
+  var items = document.querySelectorAll(".reveal, .sec__head");
+  document.querySelectorAll(".dish__art").forEach(function (el, i) { el.style.setProperty("--turn", [-18, 22, 8, -30, 16, 0][i % 6] + "deg"); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el, i) { el.style.setProperty("--d", (i % 3) * 70 + "ms"); io.observe(el); });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("is-in");
+        if (el.classList.contains("ticket")) document.querySelectorAll(".ticket").forEach(function (t) { t.classList.add("is-in"); io.unobserve(t); });   // the ones off to the side of a phone row too
+        el.querySelectorAll("[data-count]").forEach(countUp);
+        if (el.classList.contains("scorecard") && !calm) {   // the scorecard fills in, one inning after another
+          el.querySelectorAll("[data-hit]").forEach(function (li, n) { li.classList.remove("on"); setTimeout(function () { li.classList.add("on"); }, 350 + n * 280); });
+        }
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    var n = 0, last = null;
+    items.forEach(function (el) {
+      if (el.parentNode !== last) { n = 0; last = el.parentNode; }
+      el.style.setProperty("--d", Math.min(n++, 5) * 80 + "ms");
+      io.observe(el);
+    });
   } else items.forEach(function (el) { el.classList.add("is-in"); });
+  document.querySelectorAll(".hero [data-count]").forEach(function (el) { setTimeout(function () { countUp(el); }, 700); });
 
-  // the hero pizza turns a little as the page moves
-  var art = document.querySelector(".plate__art");
-  if (art && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var waiting = false;
-    window.addEventListener("scroll", function () {
-      if (waiting) return;
-      waiting = true;
-      requestAnimationFrame(function () { art.style.setProperty("--spin", Math.min(window.scrollY, 900) / 22 + "deg"); waiting = false; });
-    }, { passive: true });
+  // the running band only runs while it is on screen
+  var band = document.querySelector(".ticker");
+  if (band && "IntersectionObserver" in window) new IntersectionObserver(function (e) { band.classList.toggle("is-on", e[0].isIntersecting); }).observe(band);
+  else if (band) band.classList.add("is-on");
+
+  // on scroll: the bar on top grows, the header lifts, the pizza turns and its slice comes out, the big word drifts
+  var art = document.querySelector(".plate__art"), slice = document.querySelector(".plate__slice"), ghost = document.querySelector(".ghost");
+  var bar = $("progress"), head = document.querySelector(".head"), waiting = false;
+  function onScroll() {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    head.classList.toggle("is-stuck", y > 40);
+    if (!calm && y < 1200) {
+      if (art) art.style.setProperty("--spin", y / 16 + "deg");
+      if (slice) slice.style.setProperty("--pull", Math.min(30, 10 + y / 12) + "px");
+      if (ghost) ghost.style.setProperty("--drift", y * 0.18 + "px");
+    }
+    waiting = false;
   }
+  window.addEventListener("scroll", function () { if (!waiting) { waiting = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  if (slice && !calm) setTimeout(function () { slice.style.setProperty("--pull", "10px"); }, 1300);
+  onScroll();
 
   // rewards form: checks the number, then hands over to DerbyFlow when that is connected
   var join = $("join");
