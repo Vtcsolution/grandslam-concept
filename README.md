@@ -1,26 +1,38 @@
 # Grand Slam Pizza: concept redesign by Greatodeal
 
-A design concept for DerbyFlow. Not the restaurant's official site. Sample prices and hours.
+A design concept for DerbyFlow. Not the restaurant's official site. Sample prices, stand-in photos.
 
 ## What is here
-- `site/` the page: `index.html`, `styles.css`, `main.js`, `fonts/`. No build step. Open `index.html` to see it.
+- `site/` the page. `index.html` is written by `tools/page.py`; `styles.css`, `main.js`, `fonts/`, `img/`, `credits.html`.
+- `site/js/` the 3D pizza: `scene.js` (small, page side), `scene-worker.js` (draws in the background), `scene-core.js` (same drawing on the page, for browsers that cannot draw in the background).
+- `tools/build/` the 3D source (`src/`) and `build.sh` to rebuild `site/js/`.
+- `tools/images.py` turns the stand-in photos into AVIF and WebP.
+- `audit.md` the audit of the current site, with `audit/data/` (raw Lighthouse files) and `audit/screenshots/`.
+- `deliverables/` the Before vs After page (PDF and PNG), the two screen recordings, the phones side by side, and the note for Jahan.
+- `screenshots/` the page at 375, 768, 1280 and 1440 wide.
 - `DESIGN-DIRECTION.md` the design direction the page was built to.
-- `deliverables/` the Before vs After page and the note for Jahan (PDF and PNG).
-- `screenshots/` the page at 375, 768, 1280 and 1440 wide (first screen and whole page).
 - `deploy/nginx.conf` server settings for grandslam-concept.greatodeal.tech.
 
-## Put it on the server
-1. Point the name `grandslam-concept.greatodeal.tech` to the server (an A record, same address as the other demos).
-2. Copy this folder to `/var/www/grandslam-concept`.
-3. `cp /var/www/grandslam-concept/deploy/nginx.conf /etc/nginx/sites-available/grandslam-concept`
-4. `ln -s /etc/nginx/sites-available/grandslam-concept /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`
-5. `certbot --nginx -d grandslam-concept.greatodeal.tech`
+## Update the server
+`cd /var/www/grandslam-concept && git pull`
+
+When a script or style file changes, raise the `?v=` number (in `tools/page.py`, `site/main.js`, `tools/build/src/scene.js` and `tools/build/build.sh`) so browsers fetch the new file.
+
+## How the 3D stays fast
+- The page and the Order button show first. The 3D file is fetched only after the page has loaded.
+- The 3D draws in a background worker, so the page never freezes while it starts.
+- Weak phones, browsers without 3D, and visitors who ask for less motion get a still picture of the same pizza instead. Add `?still` to the address to see that version.
+- The 3D pauses when it is off screen or the tab is hidden, and steps down by itself if frames get slow.
 
 ## Before it could go live for a real restaurant
-- Real photos in every marked photo slot (the shot and size are written on each).
-- The real ordering link on every "Order" button (now `#order`).
-- DerbyFlow sign-up: the form `#join` has `data-derbyflow="rewards-signup"`; replace its `action` and remove the demo message in `main.js`.
-- Real address, phone, hours and a live map.
+- The restaurant's own photos in place of the stand-ins (listed in `site/credits.html`).
+- The confirmed phone number: put it in `data-phone` on `<body>` and the Call buttons appear.
+- Real prices. Menu names, address, hours and the order link already come from grandslamvista.com.
+- DerbyFlow sign-up: the form `#join` has `data-derbyflow="rewards-signup"`; connect it and remove the demo message in `main.js`.
+- Allow search engines: change the robots line in `tools/page.py` and in `deploy/nginx.conf`.
 
-## Make the pictures and PDFs again
-`python shots.py` and `python deliverables/make_pdfs.py` (need Python with Playwright).
+## Make things again
+- Page: `python tools/page.py`
+- 3D: `bash tools/build/build.sh` (needs Node; run `npm install` in `tools/build` once)
+- Pictures and PDFs: `python shots.py` and `python deliverables/make_pdfs.py` (need Python with Playwright)
+- Scores: `bash audit/lh_live.sh <address> <name>` then `python audit/sum.py <name>`

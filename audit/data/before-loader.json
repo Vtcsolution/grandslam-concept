@@ -1,0 +1,22 @@
+{
+ "runs": [
+  {
+   "commit": 1.1,
+   "loader_first_seen": 1.6,
+   "loader_gone": 7.5,
+   "popup": null
+  },
+  {
+   "commit": 1.2,
+   "loader_first_seen": 1.7,
+   "loader_gone": 8.2,
+   "popup": null
+  },
+  {
+   "commit": 1.1,
+   "loader_first_seen": 1.7,
+   "loader_gone": 7.3,
+   "popup": null
+  }
+ ]
+}

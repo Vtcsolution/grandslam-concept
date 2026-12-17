@@ -1,2 +1,8 @@
 research/
 *.bak
+node_modules/
+audit/data/*-mobile-*.json
+audit/data/*-desktop-*.json
+audit/data/page-*.html
+tools/capture/*.png
+site/_t3d.html

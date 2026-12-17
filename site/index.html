@@ -3,16 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand Slam Pizza, Vista CA | Concept redesign by Greatodeal</title>
-<meta name="description" content="Concept redesign of the Grand Slam Pizza homepage by Greatodeal. Loaded specialty pizzas, game-day deals and rewards in Vista, California. Not the official website.">
+<title>Grand Slam Pizza | Chicago Tavern Style Pizza in Vista, CA</title>
+<meta name="description" content="Chicago tavern style pizza, wings and cold draft beer at 1910 Shadowridge Dr in Vista, CA. Order online for pickup or delivery, build your own pizza, or join rewards for a free medium pizza.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Grand Slam Pizza | Chicago Tavern Style Pizza in Vista, CA">
+<meta property="og:description" content="Loaded pizzas, wings and cold draft beer in Vista. Order online for pickup or delivery.">
+<meta property="og:image" content="img/pie-grand-slam-800.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-tall-480.avif 480w, img/stadium-tall-820.avif 820w" imagesizes="100vw" media="(max-width: 759px)">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-720.avif 720w, img/stadium-1440.avif 1440w" imagesizes="100vw" media="(min-width: 760px)">
+<link rel="stylesheet" href="styles.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F3EEE4'/%3E%3Cpath d='M10 10c3 3 3 9 0 12M22 10c-3 3-3 9 0 12' fill='none' stroke='%23C8201A' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>/* decide before first paint whether this visitor gets the 3D pie or the still picture, so nothing jumps later */
+(function(){try{var d=document.documentElement,gl=!!window.WebGL2RenderingContext,n=navigator,
+low=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.connection&&n.connection.saveData);
+d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]still\b/.test(location.search)?" want3d":" still");}catch(e){document.documentElement.className+=" js still";}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Grand Slam Pizza","url":"https://grandslamvista.com/","servesCuisine":["Pizza","Chicago tavern style pizza","Wings"],"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"1910 Shadowridge Dr #101","addressLocality":"Vista","addressRegion":"CA","postalCode":"92081","addressCountry":"US"},"hasMenu":"https://grandslamvista.com/menu/","acceptsReservations":false,"potentialAction":{"@type":"OrderAction","target":"https://grandslamvista.com/order/","deliveryMethod":["http://purl.org/goodrelations/v1#DeliveryModePickUp","http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"21:00"}]}</script>
 </head>
-<body>
+<body data-phone="" data-order="https://grandslamvista.com/order/">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -31,31 +43,33 @@
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h4.500L21 13.500V16h-8z"/><circle cx="6.500" cy="17.500" r="2"/><circle cx="16.500" cy="17.500" r="2"/></symbol>
   <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 9h18M5 9v10M19 9v10M8 9V5h8v4"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.500-3-5.500-3.500-5.500-1S9 7 12 7Zm0 0c1.500-3 5.500-3.500 5.500-1S15 7 12 7Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8ZM16 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 3-4 3.500 3.500 0 0 1 6 0 2.500 2.500 0 0 1 1 4M9.500 12v5M12.500 12v5"/></symbol>
 </svg>
 
 <div class="strip">
   <div class="wrap strip__in">
-    <p class="strip__open"><span class="dot" id="openDot" aria-hidden="true"></span><span id="openText">Open today 11:00 am to 9:00 pm</span></p>
+    <p class="strip__open"><span class="dot" id="openDot" aria-hidden="true"></span><span id="openText">Open daily from 11:00 am</span></p>
     <p class="strip__offer"><a href="#rewards">Join rewards, get a free medium pizza<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </div>
 
 <header class="head" id="top">
   <div class="wrap head__in">
-    <a class="brand" href="#top" aria-label="Grand Slam Pizza · Vista, CA, home">
+    <a class="brand" href="#top" aria-label="Grand Slam Pizza · Vista, CA: home">
       <svg class="brand__ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F3EEE4"/><path d="M9 7.500c5 6.500 5 18.500 0 25M31 7.500c-5 6.500-5 18.500 0 25" fill="none" stroke="#C8201A" stroke-width="1.8"/><path d="M11.300 11.500l2.500-1M12.800 16l2.700-.500M13.300 20.500h2.700M12.800 25l2.700.500M11.300 28.500l2.500 1M28.700 11.500l-2.500-1M27.200 16l-2.700-.500M26.700 20.500H24M27.200 25l-2.700.500M28.700 28.500l-2.500 1" stroke="#C8201A" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <span class="brand__name">Grand Slam<span>Pizza · Vista, CA</span></span>
+      <span class="brand__name" aria-hidden="true">Grand Slam<span>Pizza &middot; Vista, CA</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#lineup">Menu</a>
+      <a href="#build">Build a pizza</a>
       <a href="#deals">Deals</a>
       <a href="#rewards">Rewards</a>
-      <a href="#catering">Catering</a>
       <a href="#visit">Visit</a>
     </nav>
     <div class="head__act">
-      <a class="btn btn--ghost head__call" href="tel:+17605550142"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>(760) 555-0142</span></a>
-      <a class="btn btn--red" href="#order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+      <a class="btn btn--ghost head__call" data-call hidden href="#visit"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Call to order</span></a>
+      <a class="btn btn--red" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -63,178 +77,207 @@
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero" aria-labelledby="hero-h">
-  <p class="ghost" aria-hidden="true">SLAM</p>
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="kicker"><span class="kicker__no">Est. in Vista</span>So good it's going, going, gone</p>
-      <h1 id="hero-h"><span class="ln"><span>Loaded pies.</span></span><span class="ln"><span>Cold pitchers.</span></span><span class="ln"><span><em>Every game&nbsp;on.</em></span></span></h1>
-      <p class="hero__lead">Dough made fresh every morning, toppings to the edge, and the big screens always on. Pick up, get it delivered, or bring the whole team in.</p>
-      <div class="hero__cta" id="order">
-        <a class="btn btn--red btn--lg" href="#order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
-        <a class="btn btn--line btn--lg" href="#lineup">View Menu</a>
-      </div>
-      <ul class="hero__proof" aria-label="Why people choose us">
-        <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span><b data-count="424">424</b> Google reviews</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Free medium pizza</b> when you join rewards</span></li>
-      </ul>
-    </div>
-
-    <div class="hero__plate">
-      <figure class="plate">
-        <svg viewBox="-30 -30 460 460" class="plate__art" role="img" aria-label="Illustrated pizza standing in for the hero photo"><defs><clipPath id="cut-rest"><path clip-rule="evenodd" d="M-30-30h460v460h-460ZM200 200L366.4 268.9A180 180 0 0 1 268.9 366.4Z"/></clipPath><clipPath id="cut-slice"><path d="M200 200L366.4 268.9A180 180 0 0 1 268.9 366.4Z"/></clipPath></defs><circle cx="200" cy="200" r="197" fill="#4a2f18"/><circle cx="200" cy="200" r="197" fill="none" stroke="#6b4626" stroke-width="5"/><g clip-path="url(#cut-rest)"><circle cx="200" cy="200" r="182" fill="#c98a32"/><circle cx="200" cy="200" r="176" fill="#dfa84c"/><path d="M375.8 193.9Q374.0 196.7 375.4 200.0Q371.6 199.0 369.8 197.5Q366.1 196.0 365.8 193.9Q368.8 191.3 368.2 187.5Q371.5 187.0 374.2 190.0Q375.4 190.1 375.8 193.9Z" fill="#a8661f"/><path d="M369.0 256.9Q367.4 259.9 365.3 261.9Q361.9 262.0 359.5 261.8Q355.8 257.6 355.6 256.9Q355.4 253.5 357.6 248.6Q361.2 249.4 365.4 251.6Q367.5 254.1 369.0 256.9Z" fill="#b9772a"/><path d="M337.1 316.7Q333.8 317.7 329.6 322.2Q326.1 321.4 322.5 323.3Q319.4 321.7 317.5 316.7Q319.6 315.0 322.4 309.7Q324.9 309.7 330.7 309.2Q335.1 314.2 337.1 316.7Z" fill="#a8661f"/><path d="M278.0 356.7Q274.3 360.4 274.1 362.4Q271.0 365.1 266.7 364.0Q265.6 359.5 262.0 356.7Q264.3 354.5 267.6 351.0Q269.2 350.4 274.6 350.2Q275.0 351.9 278.0 356.7Z" fill="#eab95f"/><path d="M225.5 371.3Q221.5 373.4 219.3 378.4Q214.1 380.0 209.4 381.2Q208.7 378.2 206.3 371.3Q209.8 367.9 211.8 365.5Q214.4 363.2 219.3 364.2Q221.0 368.4 225.5 371.3Z" fill="#b9772a"/><path d="M157.6 364.6Q156.0 367.2 153.0 369.7Q149.8 371.6 145.7 372.0Q141.9 369.9 141.7 364.6Q144.5 361.9 145.2 356.3Q151.8 354.8 156.0 354.1Q156.4 357.8 157.6 364.6Z" fill="#b9772a"/><path d="M82.3 318.3Q80.1 322.3 77.7 322.7Q75.9 320.5 73.2 321.7Q70.2 319.5 69.5 318.3Q71.9 318.5 73.2 315.0Q76.0 314.1 77.9 313.5Q78.6 315.9 82.3 318.3Z" fill="#b9772a"/><path d="M40.8 250.4Q37.6 254.5 38.2 255.0Q35.3 254.1 32.2 256.1Q31.0 251.3 29.4 250.4Q30.3 248.3 31.0 242.5Q36.1 244.8 38.4 245.5Q38.6 247.4 40.8 250.4Z" fill="#eab95f"/><path d="M37.5 211.4Q33.9 214.2 32.8 219.1Q27.8 220.7 23.5 219.9Q20.0 215.6 18.8 211.4Q21.9 208.8 23.1 202.2Q29.5 202.2 33.6 202.4Q34.3 207.3 37.5 211.4Z" fill="#a8661f"/><path d="M51.3 139.2Q47.0 144.8 45.1 149.5Q41.7 149.2 35.0 146.2Q33.4 143.3 31.8 139.2Q34.9 134.3 35.5 132.8Q39.7 134.5 42.7 133.0Q48.1 137.1 51.3 139.2Z" fill="#a8661f"/><path d="M83.0 78.9Q83.1 80.7 81.4 85.1Q76.2 84.0 73.9 85.7Q74.8 83.5 72.4 78.9Q72.3 77.8 75.1 74.2Q80.3 73.8 81.7 72.2Q81.8 75.8 83.0 78.9Z" fill="#a8661f"/><path d="M128.2 46.4Q125.6 47.6 125.2 50.9Q121.5 50.4 119.3 52.1Q118.9 48.3 117.8 46.4Q118.3 42.1 119.4 40.8Q124.2 40.3 125.8 41.0Q126.8 44.0 128.2 46.4Z" fill="#a8661f"/><path d="M219.2 28.6Q219.0 29.5 216.6 33.2Q212.0 34.5 210.3 34.8Q206.1 29.9 204.9 28.6Q208.0 25.0 209.7 21.2Q213.6 22.7 217.7 21.9Q220.0 23.5 219.2 28.6Z" fill="#a8661f"/><path d="M261.1 37.3Q259.9 39.7 258.6 42.0Q256.5 42.2 252.8 42.7Q251.1 39.9 249.2 37.3Q253.0 36.0 253.4 33.0Q257.6 34.5 258.7 32.5Q259.0 35.1 261.1 37.3Z" fill="#b9772a"/><path d="M340.6 89.6Q337.6 91.8 336.2 97.0Q333.1 98.5 327.9 96.6Q325.3 92.6 321.6 89.6Q323.6 84.4 327.5 82.1Q331.4 83.6 335.6 83.3Q336.5 88.0 340.6 89.6Z" fill="#b9772a"/><path d="M360.5 123.6Q360.2 125.1 358.1 130.5Q354.2 130.5 349.9 130.9Q346.4 126.6 346.7 123.6Q349.3 120.8 350.8 117.9Q352.5 119.6 357.8 117.3Q360.3 122.4 360.5 123.6Z" fill="#b9772a"/><circle cx="200" cy="200" r="161" fill="#b5301f"/><circle cx="200" cy="200" r="154" fill="#f0c261"/><path d="M267.7 245.7Q267.4 248.9 263.7 251.5Q261.1 251.8 256.9 255.4Q249.9 254.3 246.5 251.8Q246.5 244.2 247.2 240.0Q253.9 239.2 257.2 237.4Q261.7 236.9 263.8 239.8Q267.2 241.0 267.7 245.7Z" fill="#e8b04e" opacity=".75"/><path d="M283.3 125.8Q275.4 129.3 271.1 135.2Q265.4 134.8 261.3 135.9Q256.7 133.3 250.0 132.4Q251.5 125.3 253.1 120.8Q256.6 116.4 261.3 116.0Q264.8 114.8 270.3 117.4Q277.7 121.8 283.3 125.8Z" fill="#e2a540" opacity=".75"/><path d="M263.1 292.8Q257.0 301.8 253.2 313.0Q241.1 317.1 231.3 318.1Q224.3 309.2 215.5 303.2Q214.6 293.3 209.8 279.6Q221.3 268.8 230.0 261.8Q240.2 271.2 249.3 277.5Q255.9 283.4 263.1 292.8Z" fill="#f7d47e" opacity=".75"/><path d="M173.0 122.9Q169.2 132.6 166.9 138.3Q158.8 134.1 152.1 133.5Q149.1 129.9 143.0 128.5Q141.3 122.0 142.0 116.9Q145.5 114.0 152.3 112.9Q158.8 110.9 164.1 111.0Q169.6 115.3 173.0 122.9Z" fill="#f3c96b" opacity=".75"/><path d="M233.7 149.8Q233.8 157.3 232.1 161.8Q225.2 162.1 219.3 163.8Q214.1 159.6 205.0 158.3Q206.2 150.6 205.7 141.7Q209.8 136.4 217.6 128.5Q228.0 131.6 235.3 133.8Q235.4 143.0 233.7 149.8Z" fill="#e2a540" opacity=".75"/><path d="M288.8 280.6Q282.2 287.1 278.6 294.8Q268.8 300.0 262.3 302.4Q256.2 296.2 249.6 289.1Q250.1 281.3 249.5 272.0Q256.8 267.8 264.3 267.5Q270.3 270.9 273.9 272.2Q281.3 276.5 288.8 280.6Z" fill="#f7d47e" opacity=".75"/><path d="M205.2 168.6Q202.0 177.1 196.1 188.9Q187.8 185.7 176.3 184.2Q165.3 182.3 157.8 179.2Q160.5 170.9 165.5 161.7Q169.5 154.7 174.8 146.4Q184.3 150.3 192.2 153.2Q197.2 160.9 205.2 168.6Z" fill="#f3c96b" opacity=".75"/><path d="M70.6 212.7Q65.8 218.4 63.5 220.2Q61.0 220.1 55.0 224.0Q51.1 222.1 47.6 217.5Q49.5 212.5 47.6 207.9Q50.8 205.3 55.8 205.0Q63.1 201.9 66.9 201.0Q69.1 205.5 70.6 212.7Z" fill="#e8b04e" opacity=".75"/><path d="M75.6 178.7Q72.1 183.9 68.7 189.5Q62.6 187.2 58.0 187.8Q51.4 185.9 46.0 185.5Q49.1 177.5 49.5 173.6Q55.0 173.9 58.4 171.5Q60.0 174.0 64.5 173.1Q70.9 177.5 75.6 178.7Z" fill="#f3c96b" opacity=".75"/><path d="M191.9 285.7Q191.3 290.4 187.2 297.1Q180.3 297.7 175.3 298.1Q171.0 293.5 169.2 290.0Q170.7 287.1 168.6 281.1Q172.4 274.4 173.7 266.6Q181.6 272.9 186.1 275.7Q189.2 281.6 191.9 285.7Z" fill="#f7d47e" opacity=".75"/><path d="M336.3 238.0Q330.6 244.2 326.6 248.5Q323.1 247.4 315.8 248.1Q307.7 247.0 298.4 247.5Q303.4 239.8 307.8 233.0Q309.9 226.3 314.6 222.4Q319.6 226.2 327.0 226.8Q331.7 231.3 336.3 238.0Z" fill="#e8b04e" opacity=".75"/><path d="M337.3 119.6Q331.7 122.7 328.4 129.7Q324.5 130.1 317.7 131.3Q312.3 128.0 305.0 127.0Q305.5 121.3 307.8 113.5Q312.4 109.8 317.1 105.4Q324.5 105.3 333.0 103.7Q335.3 112.8 337.3 119.6Z" fill="#e8b04e" opacity=".75"/><path d="M246.4 164.1Q243.6 174.1 239.1 181.0Q228.8 187.9 218.8 194.1Q207.2 184.9 199.6 176.6Q201.1 165.3 199.2 151.4Q212.3 152.8 222.5 150.5Q227.5 150.2 234.4 153.0Q239.0 158.7 246.4 164.1Z" fill="#e2a540" opacity=".75"/><path d="M155.2 71.9Q158.0 82.0 157.1 91.1Q148.2 87.2 139.1 83.7Q135.1 79.3 129.1 78.0Q125.1 72.2 122.6 62.7Q129.6 60.2 138.9 59.6Q148.9 54.5 156.5 53.5Q156.0 64.7 155.2 71.9Z" fill="#e2a540" opacity=".75"/><path d="M206.7 280.2Q201.4 287.6 196.1 293.6Q188.5 294.4 181.6 297.2Q170.8 296.9 158.6 293.2Q159.5 279.3 162.6 269.3Q171.3 265.5 181.3 262.3Q188.3 264.8 193.8 269.7Q201.5 275.9 206.7 280.2Z" fill="#e8b04e" opacity=".75"/><path d="M162.9 198.0Q154.6 206.5 145.4 211.9Q137.3 217.8 129.2 220.3Q121.4 213.7 117.1 206.3Q113.5 193.6 106.5 184.6Q116.7 183.8 130.7 182.2Q140.3 180.8 150.5 177.7Q155.5 187.7 162.9 198.0Z" fill="#f3c96b" opacity=".75"/><path d="M196.4 121.0Q191.2 124.4 187.0 128.8Q182.3 127.8 178.9 129.5Q170.8 127.8 166.7 127.8Q166.9 123.2 168.3 115.0Q172.2 116.3 179.2 114.0Q182.9 111.8 189.0 110.8Q194.0 117.2 196.4 121.0Z" fill="#f7d47e" opacity=".75"/><path d="M187.9 213.3Q184.7 219.1 180.6 225.7Q173.5 226.3 167.5 227.2Q161.4 222.8 152.8 221.8Q153.2 212.3 156.0 206.2Q161.7 200.2 166.6 195.3Q172.1 200.9 179.0 202.9Q181.6 209.0 187.9 213.3Z" fill="#f3c96b" opacity=".75"/><g transform="translate(152.9 82.0) rotate(58)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(167.0 307.6) rotate(147)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(102.0 132.9) rotate(234)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(236.1 187.4) rotate(173)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(219.4 84.0) rotate(196)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(302.2 138.3) rotate(58)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(263.1 269.6) rotate(154)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(327.3 207.0) rotate(38)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(116.3 193.7) rotate(26)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(155.7 155.9) rotate(13)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(84.6 262.5) rotate(122)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(180.5 268.8) rotate(16)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(214.4 235.3) rotate(360)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(228.5 146.6) rotate(14)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(180.1 123.0) rotate(264)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(127.5 275.5) rotate(213)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(143.5 242.3) rotate(222)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(169.6 217.3) rotate(85)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(265.0 117.9) rotate(134)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(300.7 255.3) rotate(72)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(290.1 179.5) rotate(145)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(213.0 303.4) rotate(10)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(240.4 322.5) rotate(13)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(68.8 208.0) rotate(133)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(278.8 229.8) rotate(254)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(103.3 233.5) rotate(175)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(187.9 180.0) rotate(319)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#d23a22" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(75.4 163.0) rotate(353)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#d23a22" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><path d="M132.7 304.6Q130.0 308.9 130.9 312.0Q126.5 313.3 122.9 313.7Q120.1 310.9 115.2 309.3Q115.4 306.7 116.5 300.5Q118.4 297.8 122.5 293.7Q128.3 295.5 131.8 296.0Q133.9 300.0 132.7 304.6Z" fill="#6b4226"/><path d="M126.5 302.6Q125.2 303.9 124.1 306.0Q121.0 304.1 119.6 305.1Q119.4 300.7 118.9 299.6Q121.3 298.7 124.5 298.0Q123.6 299.6 126.5 302.6Z" fill="#855637"/><path d="M281.0 308.0Q280.2 313.8 280.4 316.5Q275.6 315.7 271.7 316.3Q267.1 312.8 265.3 312.0Q265.4 309.6 266.6 304.6Q270.8 304.4 271.9 300.6Q275.0 299.8 279.6 300.4Q281.8 305.4 281.0 308.0Z" fill="#6b4226"/><path d="M275.8 306.0Q275.9 306.7 273.1 310.5Q269.3 310.0 267.5 308.9Q268.6 307.3 268.5 303.8Q271.2 305.4 272.5 303.2Q275.1 305.6 275.8 306.0Z" fill="#855637"/><path d="M143.9 118.8Q142.7 122.0 143.2 126.8Q139.9 127.3 135.0 126.4Q133.8 125.7 129.0 122.5Q127.0 119.3 128.6 114.9Q131.7 113.6 134.9 110.9Q136.4 113.3 141.6 112.7Q144.3 114.2 143.9 118.8Z" fill="#6b4226"/><path d="M138.5 116.8Q137.0 120.3 135.9 120.2Q133.6 117.7 131.5 119.2Q133.6 116.1 132.2 114.9Q132.9 115.5 136.1 112.8Q137.3 116.8 138.5 116.8Z" fill="#855637"/><path d="M260.0 234.5Q258.5 237.3 257.7 243.4Q254.9 244.2 248.5 243.9Q246.0 242.8 243.7 237.8Q241.9 235.5 241.3 230.0Q244.5 230.4 249.1 228.1Q252.7 225.9 256.4 227.3Q258.3 232.5 260.0 234.5Z" fill="#6b4226"/><path d="M251.9 232.5Q251.7 236.4 250.0 237.0Q248.5 237.5 246.2 234.3Q247.0 231.8 245.7 230.4Q248.6 228.6 249.8 228.7Q252.5 230.5 251.9 232.5Z" fill="#855637"/><path d="M281.6 202.2Q277.1 207.3 275.8 208.9Q272.5 210.4 268.3 211.9Q265.2 207.5 263.0 205.8Q264.6 200.5 263.2 198.7Q264.8 195.5 268.1 192.0Q272.7 195.1 276.0 195.3Q278.4 197.1 281.6 202.2Z" fill="#6b4226"/><path d="M272.2 200.2Q269.5 202.2 269.8 204.5Q265.7 203.6 265.4 202.5Q265.8 199.2 264.7 197.5Q267.7 196.0 269.9 195.7Q273.0 199.5 272.2 200.2Z" fill="#855637"/><path d="M242.8 115.0Q241.0 119.6 241.7 122.5Q238.5 122.4 233.4 125.4Q229.4 123.9 226.2 119.7Q227.6 116.5 226.7 110.7Q229.6 107.4 233.3 104.1Q236.2 108.2 240.4 109.3Q242.4 110.7 242.8 115.0Z" fill="#6b4226"/><path d="M238.3 113.0Q237.4 116.5 235.0 116.6Q230.6 114.3 229.8 115.9Q230.7 112.4 230.9 110.9Q232.6 109.2 234.8 109.8Q237.5 112.6 238.3 113.0Z" fill="#855637"/><path d="M278.7 151.3Q273.7 156.0 272.4 156.9Q271.1 157.3 266.3 158.7Q261.4 157.9 258.3 156.0Q261.2 151.5 261.0 148.0Q265.3 147.0 266.4 144.4Q270.7 145.2 272.9 145.1Q275.9 148.6 278.7 151.3Z" fill="#6b4226"/><path d="M270.9 149.3Q267.3 149.1 267.1 152.7Q265.1 150.6 263.0 151.5Q264.6 148.0 262.6 146.8Q264.9 146.8 267.5 144.7Q269.0 147.0 270.9 149.3Z" fill="#855637"/><path d="M233.6 274.1Q233.6 279.7 230.1 281.5Q226.5 280.0 222.7 280.6Q219.5 280.6 215.9 278.1Q215.2 276.1 216.2 270.3Q219.5 268.7 222.2 265.4Q224.6 265.4 229.1 267.9Q232.6 270.1 233.6 274.1Z" fill="#6b4226"/><path d="M225.9 272.1Q224.4 276.3 223.7 276.9Q221.2 276.2 219.3 274.2Q221.0 270.5 219.7 270.3Q220.9 269.9 223.1 269.1Q225.1 269.6 225.9 272.1Z" fill="#855637"/><g transform="translate(211.2 122.0) rotate(238)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(124.0 159.4) rotate(123)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(196.9 147.4) rotate(187)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(255.0 82.3) rotate(52)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g stroke="#9a6a22" stroke-width="2.2" opacity=".55"><path d="M200 200L366.5 268.4"/><path d="M200 200L269.3 366.1"/><path d="M200 200L131.6 366.5"/><path d="M200 200L33.9 269.3"/><path d="M200 200L33.5 131.6"/><path d="M200 200L130.7 33.9"/><path d="M200 200L268.4 33.5"/><path d="M200 200L366.1 130.7"/></g></g><g class="plate__slice"><g clip-path="url(#cut-slice)"><circle cx="200" cy="200" r="182" fill="#c98a32"/><circle cx="200" cy="200" r="176" fill="#dfa84c"/><path d="M375.8 193.9Q374.0 196.7 375.4 200.0Q371.6 199.0 369.8 197.5Q366.1 196.0 365.8 193.9Q368.8 191.3 368.2 187.5Q371.5 187.0 374.2 190.0Q375.4 190.1 375.8 193.9Z" fill="#a8661f"/><path d="M369.0 256.9Q367.4 259.9 365.3 261.9Q361.9 262.0 359.5 261.8Q355.8 257.6 355.6 256.9Q355.4 253.5 357.6 248.6Q361.2 249.4 365.4 251.6Q367.5 254.1 369.0 256.9Z" fill="#b9772a"/><path d="M337.1 316.7Q333.8 317.7 329.6 322.2Q326.1 321.4 322.5 323.3Q319.4 321.7 317.5 316.7Q319.6 315.0 322.4 309.7Q324.9 309.7 330.7 309.2Q335.1 314.2 337.1 316.7Z" fill="#a8661f"/><path d="M278.0 356.7Q274.3 360.4 274.1 362.4Q271.0 365.1 266.7 364.0Q265.6 359.5 262.0 356.7Q264.3 354.5 267.6 351.0Q269.2 350.4 274.6 350.2Q275.0 351.9 278.0 356.7Z" fill="#eab95f"/><path d="M225.5 371.3Q221.5 373.4 219.3 378.4Q214.1 380.0 209.4 381.2Q208.7 378.2 206.3 371.3Q209.8 367.9 211.8 365.5Q214.4 363.2 219.3 364.2Q221.0 368.4 225.5 371.3Z" fill="#b9772a"/><path d="M157.6 364.6Q156.0 367.2 153.0 369.7Q149.8 371.6 145.7 372.0Q141.9 369.9 141.7 364.6Q144.5 361.9 145.2 356.3Q151.8 354.8 156.0 354.1Q156.4 357.8 157.6 364.6Z" fill="#b9772a"/><path d="M82.3 318.3Q80.1 322.3 77.7 322.7Q75.9 320.5 73.2 321.7Q70.2 319.5 69.5 318.3Q71.9 318.5 73.2 315.0Q76.0 314.1 77.9 313.5Q78.6 315.9 82.3 318.3Z" fill="#b9772a"/><path d="M40.8 250.4Q37.6 254.5 38.2 255.0Q35.3 254.1 32.2 256.1Q31.0 251.3 29.4 250.4Q30.3 248.3 31.0 242.5Q36.1 244.8 38.4 245.5Q38.6 247.4 40.8 250.4Z" fill="#eab95f"/><path d="M37.5 211.4Q33.9 214.2 32.8 219.1Q27.8 220.7 23.5 219.9Q20.0 215.6 18.8 211.4Q21.9 208.8 23.1 202.2Q29.5 202.2 33.6 202.4Q34.3 207.3 37.5 211.4Z" fill="#a8661f"/><path d="M51.3 139.2Q47.0 144.8 45.1 149.5Q41.7 149.2 35.0 146.2Q33.4 143.3 31.8 139.2Q34.9 134.3 35.5 132.8Q39.7 134.5 42.7 133.0Q48.1 137.1 51.3 139.2Z" fill="#a8661f"/><path d="M83.0 78.9Q83.1 80.7 81.4 85.1Q76.2 84.0 73.9 85.7Q74.8 83.5 72.4 78.9Q72.3 77.8 75.1 74.2Q80.3 73.8 81.7 72.2Q81.8 75.8 83.0 78.9Z" fill="#a8661f"/><path d="M128.2 46.4Q125.6 47.6 125.2 50.9Q121.5 50.4 119.3 52.1Q118.9 48.3 117.8 46.4Q118.3 42.1 119.4 40.8Q124.2 40.3 125.8 41.0Q126.8 44.0 128.2 46.4Z" fill="#a8661f"/><path d="M219.2 28.6Q219.0 29.5 216.6 33.2Q212.0 34.5 210.3 34.8Q206.1 29.9 204.9 28.6Q208.0 25.0 209.7 21.2Q213.6 22.7 217.7 21.9Q220.0 23.5 219.2 28.6Z" fill="#a8661f"/><path d="M261.1 37.3Q259.9 39.7 258.6 42.0Q256.5 42.2 252.8 42.7Q251.1 39.9 249.2 37.3Q253.0 36.0 253.4 33.0Q257.6 34.5 258.7 32.5Q259.0 35.1 261.1 37.3Z" fill="#b9772a"/><path d="M340.6 89.6Q337.6 91.8 336.2 97.0Q333.1 98.5 327.9 96.6Q325.3 92.6 321.6 89.6Q323.6 84.4 327.5 82.1Q331.4 83.6 335.6 83.3Q336.5 88.0 340.6 89.6Z" fill="#b9772a"/><path d="M360.5 123.6Q360.2 125.1 358.1 130.5Q354.2 130.5 349.9 130.9Q346.4 126.6 346.7 123.6Q349.3 120.8 350.8 117.9Q352.5 119.6 357.8 117.3Q360.3 122.4 360.5 123.6Z" fill="#b9772a"/><circle cx="200" cy="200" r="161" fill="#b5301f"/><circle cx="200" cy="200" r="154" fill="#f0c261"/><path d="M267.7 245.7Q267.4 248.9 263.7 251.5Q261.1 251.8 256.9 255.4Q249.9 254.3 246.5 251.8Q246.5 244.2 247.2 240.0Q253.9 239.2 257.2 237.4Q261.7 236.9 263.8 239.8Q267.2 241.0 267.7 245.7Z" fill="#e8b04e" opacity=".75"/><path d="M283.3 125.8Q275.4 129.3 271.1 135.2Q265.4 134.8 261.3 135.9Q256.7 133.3 250.0 132.4Q251.5 125.3 253.1 120.8Q256.6 116.4 261.3 116.0Q264.8 114.8 270.3 117.4Q277.7 121.8 283.3 125.8Z" fill="#e2a540" opacity=".75"/><path d="M263.1 292.8Q257.0 301.8 253.2 313.0Q241.1 317.1 231.3 318.1Q224.3 309.2 215.5 303.2Q214.6 293.3 209.8 279.6Q221.3 268.8 230.0 261.8Q240.2 271.2 249.3 277.5Q255.9 283.4 263.1 292.8Z" fill="#f7d47e" opacity=".75"/><path d="M173.0 122.9Q169.2 132.6 166.9 138.3Q158.8 134.1 152.1 133.5Q149.1 129.9 143.0 128.5Q141.3 122.0 142.0 116.9Q145.5 114.0 152.3 112.9Q158.8 110.9 164.1 111.0Q169.6 115.3 173.0 122.9Z" fill="#f3c96b" opacity=".75"/><path d="M233.7 149.8Q233.8 157.3 232.1 161.8Q225.2 162.1 219.3 163.8Q214.1 159.6 205.0 158.3Q206.2 150.6 205.7 141.7Q209.8 136.4 217.6 128.5Q228.0 131.6 235.3 133.8Q235.4 143.0 233.7 149.8Z" fill="#e2a540" opacity=".75"/><path d="M288.8 280.6Q282.2 287.1 278.6 294.8Q268.8 300.0 262.3 302.4Q256.2 296.2 249.6 289.1Q250.1 281.3 249.5 272.0Q256.8 267.8 264.3 267.5Q270.3 270.9 273.9 272.2Q281.3 276.5 288.8 280.6Z" fill="#f7d47e" opacity=".75"/><path d="M205.2 168.6Q202.0 177.1 196.1 188.9Q187.8 185.7 176.3 184.2Q165.3 182.3 157.8 179.2Q160.5 170.9 165.5 161.7Q169.5 154.7 174.8 146.4Q184.3 150.3 192.2 153.2Q197.2 160.9 205.2 168.6Z" fill="#f3c96b" opacity=".75"/><path d="M70.6 212.7Q65.8 218.4 63.5 220.2Q61.0 220.1 55.0 224.0Q51.1 222.1 47.6 217.5Q49.5 212.5 47.6 207.9Q50.8 205.3 55.8 205.0Q63.1 201.9 66.9 201.0Q69.1 205.5 70.6 212.7Z" fill="#e8b04e" opacity=".75"/><path d="M75.6 178.7Q72.1 183.9 68.7 189.5Q62.6 187.2 58.0 187.8Q51.4 185.9 46.0 185.5Q49.1 177.5 49.5 173.6Q55.0 173.9 58.4 171.5Q60.0 174.0 64.5 173.1Q70.9 177.5 75.6 178.7Z" fill="#f3c96b" opacity=".75"/><path d="M191.9 285.7Q191.3 290.4 187.2 297.1Q180.3 297.7 175.3 298.1Q171.0 293.5 169.2 290.0Q170.7 287.1 168.6 281.1Q172.4 274.4 173.7 266.6Q181.6 272.9 186.1 275.7Q189.2 281.6 191.9 285.7Z" fill="#f7d47e" opacity=".75"/><path d="M336.3 238.0Q330.6 244.2 326.6 248.5Q323.1 247.4 315.8 248.1Q307.7 247.0 298.4 247.5Q303.4 239.8 307.8 233.0Q309.9 226.3 314.6 222.4Q319.6 226.2 327.0 226.8Q331.7 231.3 336.3 238.0Z" fill="#e8b04e" opacity=".75"/><path d="M337.3 119.6Q331.7 122.7 328.4 129.7Q324.5 130.1 317.7 131.3Q312.3 128.0 305.0 127.0Q305.5 121.3 307.8 113.5Q312.4 109.8 317.1 105.4Q324.5 105.3 333.0 103.7Q335.3 112.8 337.3 119.6Z" fill="#e8b04e" opacity=".75"/><path d="M246.4 164.1Q243.6 174.1 239.1 181.0Q228.8 187.9 218.8 194.1Q207.2 184.9 199.6 176.6Q201.1 165.3 199.2 151.4Q212.3 152.8 222.5 150.5Q227.5 150.2 234.4 153.0Q239.0 158.7 246.4 164.1Z" fill="#e2a540" opacity=".75"/><path d="M155.2 71.9Q158.0 82.0 157.1 91.1Q148.2 87.2 139.1 83.7Q135.1 79.3 129.1 78.0Q125.1 72.2 122.6 62.7Q129.6 60.2 138.9 59.6Q148.9 54.5 156.5 53.5Q156.0 64.7 155.2 71.9Z" fill="#e2a540" opacity=".75"/><path d="M206.7 280.2Q201.4 287.6 196.1 293.6Q188.5 294.4 181.6 297.2Q170.8 296.9 158.6 293.2Q159.5 279.3 162.6 269.3Q171.3 265.5 181.3 262.3Q188.3 264.8 193.8 269.7Q201.5 275.9 206.7 280.2Z" fill="#e8b04e" opacity=".75"/><path d="M162.9 198.0Q154.6 206.5 145.4 211.9Q137.3 217.8 129.2 220.3Q121.4 213.7 117.1 206.3Q113.5 193.6 106.5 184.6Q116.7 183.8 130.7 182.2Q140.3 180.8 150.5 177.7Q155.5 187.7 162.9 198.0Z" fill="#f3c96b" opacity=".75"/><path d="M196.4 121.0Q191.2 124.4 187.0 128.8Q182.3 127.8 178.9 129.5Q170.8 127.8 166.7 127.8Q166.9 123.2 168.3 115.0Q172.2 116.3 179.2 114.0Q182.9 111.8 189.0 110.8Q194.0 117.2 196.4 121.0Z" fill="#f7d47e" opacity=".75"/><path d="M187.9 213.3Q184.7 219.1 180.6 225.7Q173.5 226.3 167.5 227.2Q161.4 222.8 152.8 221.8Q153.2 212.3 156.0 206.2Q161.7 200.2 166.6 195.3Q172.1 200.9 179.0 202.9Q181.6 209.0 187.9 213.3Z" fill="#f3c96b" opacity=".75"/><g transform="translate(152.9 82.0) rotate(58)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(167.0 307.6) rotate(147)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(102.0 132.9) rotate(234)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(236.1 187.4) rotate(173)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(219.4 84.0) rotate(196)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(302.2 138.3) rotate(58)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(263.1 269.6) rotate(154)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(327.3 207.0) rotate(38)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(116.3 193.7) rotate(26)"><circle r="17" fill="#8f2215"/><circle r="15" fill="#b02d1c"/><circle cx="-5" cy="-4" r="2.2" fill="#d2503a"/><circle cx="6" cy="2" r="1.8" fill="#d2503a"/><circle cx="-1" cy="7" r="1.6" fill="#7d1c11"/><circle cx="5" cy="-7" r="1.4" fill="#7d1c11"/></g><g transform="translate(155.7 155.9) rotate(13)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(84.6 262.5) rotate(122)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(180.5 268.8) rotate(16)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(214.4 235.3) rotate(360)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(228.5 146.6) rotate(14)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(180.1 123.0) rotate(264)"><path d="M-13 2a13 12 0 0 1 26 0c0 3-4 4-7 4h-2v7a4 4 0 0 1-8 0V6h-2c-3 0-7-1-7-4Z" fill="#e9dcc3" stroke="#b9a583" stroke-width="1.6"/><path d="M-8 1a8 7 0 0 1 16 0" fill="none" stroke="#b9a583" stroke-width="1.4"/></g><g transform="translate(127.5 275.5) rotate(213)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(143.5 242.3) rotate(222)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(169.6 217.3) rotate(85)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(265.0 117.9) rotate(134)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(300.7 255.3) rotate(72)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(290.1 179.5) rotate(145)"><path d="M-14 0a14 11 0 0 1 28 0" fill="none" stroke="#8e3a7a" stroke-width="4" stroke-linecap="round"/><path d="M-9 1a9 7 0 0 1 18 0" fill="none" stroke="#e6c9dd" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(213.0 303.4) rotate(10)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(240.4 322.5) rotate(13)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(68.8 208.0) rotate(133)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(278.8 229.8) rotate(254)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(103.3 233.5) rotate(175)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#3f8a35" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(187.9 180.0) rotate(319)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#d23a22" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(75.4 163.0) rotate(353)"><path d="M-13 4q13-16 26 0" fill="none" stroke="#d23a22" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 2q10-11 20 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></g><path d="M132.7 304.6Q130.0 308.9 130.9 312.0Q126.5 313.3 122.9 313.7Q120.1 310.9 115.2 309.3Q115.4 306.7 116.5 300.5Q118.4 297.8 122.5 293.7Q128.3 295.5 131.8 296.0Q133.9 300.0 132.7 304.6Z" fill="#6b4226"/><path d="M126.5 302.6Q125.2 303.9 124.1 306.0Q121.0 304.1 119.6 305.1Q119.4 300.7 118.9 299.6Q121.3 298.7 124.5 298.0Q123.6 299.6 126.5 302.6Z" fill="#855637"/><path d="M281.0 308.0Q280.2 313.8 280.4 316.5Q275.6 315.7 271.7 316.3Q267.1 312.8 265.3 312.0Q265.4 309.6 266.6 304.6Q270.8 304.4 271.9 300.6Q275.0 299.8 279.6 300.4Q281.8 305.4 281.0 308.0Z" fill="#6b4226"/><path d="M275.8 306.0Q275.9 306.7 273.1 310.5Q269.3 310.0 267.5 308.9Q268.6 307.3 268.5 303.8Q271.2 305.4 272.5 303.2Q275.1 305.6 275.8 306.0Z" fill="#855637"/><path d="M143.9 118.8Q142.7 122.0 143.2 126.8Q139.9 127.3 135.0 126.4Q133.8 125.7 129.0 122.5Q127.0 119.3 128.6 114.9Q131.7 113.6 134.9 110.9Q136.4 113.3 141.6 112.7Q144.3 114.2 143.9 118.8Z" fill="#6b4226"/><path d="M138.5 116.8Q137.0 120.3 135.9 120.2Q133.6 117.7 131.5 119.2Q133.6 116.1 132.2 114.9Q132.9 115.5 136.1 112.8Q137.3 116.8 138.5 116.8Z" fill="#855637"/><path d="M260.0 234.5Q258.5 237.3 257.7 243.4Q254.9 244.2 248.5 243.9Q246.0 242.8 243.7 237.8Q241.9 235.5 241.3 230.0Q244.5 230.4 249.1 228.1Q252.7 225.9 256.4 227.3Q258.3 232.5 260.0 234.5Z" fill="#6b4226"/><path d="M251.9 232.5Q251.7 236.4 250.0 237.0Q248.5 237.5 246.2 234.3Q247.0 231.8 245.7 230.4Q248.6 228.6 249.8 228.7Q252.5 230.5 251.9 232.5Z" fill="#855637"/><path d="M281.6 202.2Q277.1 207.3 275.8 208.9Q272.5 210.4 268.3 211.9Q265.2 207.5 263.0 205.8Q264.6 200.5 263.2 198.7Q264.8 195.5 268.1 192.0Q272.7 195.1 276.0 195.3Q278.4 197.1 281.6 202.2Z" fill="#6b4226"/><path d="M272.2 200.2Q269.5 202.2 269.8 204.5Q265.7 203.6 265.4 202.5Q265.8 199.2 264.7 197.5Q267.7 196.0 269.9 195.7Q273.0 199.5 272.2 200.2Z" fill="#855637"/><path d="M242.8 115.0Q241.0 119.6 241.7 122.5Q238.5 122.4 233.4 125.4Q229.4 123.9 226.2 119.7Q227.6 116.5 226.7 110.7Q229.6 107.4 233.3 104.1Q236.2 108.2 240.4 109.3Q242.4 110.7 242.8 115.0Z" fill="#6b4226"/><path d="M238.3 113.0Q237.4 116.5 235.0 116.6Q230.6 114.3 229.8 115.9Q230.7 112.4 230.9 110.9Q232.6 109.2 234.8 109.8Q237.5 112.6 238.3 113.0Z" fill="#855637"/><path d="M278.7 151.3Q273.7 156.0 272.4 156.9Q271.1 157.3 266.3 158.7Q261.4 157.9 258.3 156.0Q261.2 151.5 261.0 148.0Q265.3 147.0 266.4 144.4Q270.7 145.2 272.9 145.1Q275.9 148.6 278.7 151.3Z" fill="#6b4226"/><path d="M270.9 149.3Q267.3 149.1 267.1 152.7Q265.1 150.6 263.0 151.5Q264.6 148.0 262.6 146.8Q264.9 146.8 267.5 144.7Q269.0 147.0 270.9 149.3Z" fill="#855637"/><path d="M233.6 274.1Q233.6 279.7 230.1 281.5Q226.5 280.0 222.7 280.6Q219.5 280.6 215.9 278.1Q215.2 276.1 216.2 270.3Q219.5 268.7 222.2 265.4Q224.6 265.4 229.1 267.9Q232.6 270.1 233.6 274.1Z" fill="#6b4226"/><path d="M225.9 272.1Q224.4 276.3 223.7 276.9Q221.2 276.2 219.3 274.2Q221.0 270.5 219.7 270.3Q220.9 269.9 223.1 269.1Q225.1 269.6 225.9 272.1Z" fill="#855637"/><g transform="translate(211.2 122.0) rotate(238)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(124.0 159.4) rotate(123)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(196.9 147.4) rotate(187)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g transform="translate(255.0 82.3) rotate(52)"><circle r="7.5" fill="#241a1c"/><circle r="3" fill="#e8b85a"/></g><g stroke="#9a6a22" stroke-width="2.2" opacity=".55"><path d="M200 200L366.5 268.4"/><path d="M200 200L269.3 366.1"/><path d="M200 200L131.6 366.5"/><path d="M200 200L33.9 269.3"/><path d="M200 200L33.5 131.6"/><path d="M200 200L130.7 33.9"/><path d="M200 200L268.4 33.5"/><path d="M200 200L366.1 130.7"/></g></g></g></svg>
-        <figcaption class="plate__note"><b>Photo slot: hero</b>Bases Loaded, shot from above on a wood board, one slice pulled. Square, 1600 × 1600.</figcaption>
-      </figure>
-      <p class="stub" aria-hidden="true"><span>Proudly</span>serving<br>Vista</p>
-    </div>
+<!-- THE PITCH: hero and scroll story share one pinned stage -->
+<section class="stage" id="stage" aria-labelledby="hero-h">
+  <div class="stage__pin" aria-hidden="true">
+    <div class="stage__bg"><picture>
+      <source media="(max-width: 759px)" type="image/avif" srcset="img/stadium-tall-480.avif 480w, img/stadium-tall-820.avif 820w" sizes="100vw">
+      <source media="(max-width: 759px)" srcset="img/stadium-tall-480.webp 480w, img/stadium-tall-820.webp 820w" sizes="100vw">
+      <source type="image/avif" srcset="img/stadium-720.avif 720w, img/stadium-1440.avif 1440w" sizes="100vw">
+      <img src="img/stadium-1440.webp" srcset="img/stadium-720.webp 720w, img/stadium-1440.webp 1440w" sizes="100vw" width="1440" height="900" alt="" fetchpriority="high" decoding="async">
+    </picture></div>
+    <div class="stage__beam"></div>
+    <picture class="stage__still"><img src="img/pie-still-1100.webp" srcset="img/pie-still-560.webp 560w, img/pie-still-1100.webp 1100w" sizes="(max-width: 759px) 118vw, 56vw" width="1100" height="800" alt="" decoding="async"></picture>
+    <div class="stage__gl" id="gl"></div>
   </div>
 
-  <!-- three ways to get it, set like a line score -->
-  <div class="wrap">
-    <ul class="ways" aria-label="Ways to order">
-      <li><a href="#order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Pickup</b>Order ahead, skip the line</span></a></li>
-      <li><a href="#order"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Delivery</b>Across Vista and nearby</span></a></li>
-      <li><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><span><b>Dine in</b>Big screens, patio, arcade</span></a></li>
-    </ul>
+  <div class="stage__flow">
+    <div class="pitch">
+      <div class="wrap">
+        <div class="pitch__copy">
+          <p class="kicker"><span class="kicker__no">Vista, CA</span>So good it's going, going, gone</p>
+          <h1 id="hero-h"><span class="ln"><span>Hit a</span></span><span class="ln"><span><em>grand slam</em></span></span><span class="ln"><span>with every bite.</span></span></h1>
+          <p class="hero__lead">Chicago tavern style pizza, handcrafted to order and loaded to the edge. Pick it up, get it delivered, or bring the whole team in.</p>
+          <div class="hero__cta">
+            <a class="btn btn--red btn--lg" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+            <a class="btn btn--line btn--lg" href="#lineup">View Menu</a>
+          </div>
+          <ul class="hero__proof" aria-label="Good to know">
+            <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Free medium pizza</b> when you join rewards</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081" rel="noopener">Read our reviews on Google</a></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="scrollcue" aria-hidden="true"><span></span>Scroll for the replay</p>
+    </div>
+
+    <div class="beats">
+      <article class="beat beat--right">
+        <div class="beat__card">
+          <p class="beat__no">2nd inning</p>
+          <h2>The pull</h2>
+          <p>Handcrafted to order, baked until the cheese lets go like this. Every slice, every time.</p>
+        </div>
+      </article>
+      <article class="beat beat--left">
+        <div class="beat__card">
+          <p class="beat__no">3rd inning</p>
+          <h2>Loaded to the edge</h2>
+          <p>Keep scrolling and the toppings come in. Tap one to jump to its pizza.</p>
+          <ul class="drops" id="drops">
+            <li><a href="#bases-loaded" data-step="0"><span class="top__dot top__dot--mushroom" aria-hidden="true"></span>Mushrooms and peppers<b>Bases Loaded</b></a></li>
+            <li><a href="#grand-slam" data-step="1"><span class="top__dot top__dot--sausage" aria-hidden="true"></span>Sausage<b>Grand Slam</b></a></li>
+            <li><a href="#going-yard" data-step="2"><span class="top__dot top__dot--olive" aria-hidden="true"></span>Olives and red onion<b>Going Yard</b></a></li>
+            <li><a href="#barn-burner" data-step="3"><span class="top__dot top__dot--jalapeno" aria-hidden="true"></span>Jalape&ntilde;os<b>Barn Burner</b></a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__run"><span>Dough made fresh daily</span><span>Toppings to the edge</span><span>Every game on the big screens</span><span>So good it's going, going, gone</span><span>Vista's home plate</span><span>Dough made fresh daily</span><span>Toppings to the edge</span><span>Every game on the big screens</span><span>So good it's going, going, gone</span><span>Vista's home plate</span></div></div>
+<div class="waysbar"><div class="wrap">
+  <ul class="ways" aria-label="Ways to order">
+    <li><a href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Pickup</b>Order ahead, skip the line</span></a></li>
+    <li><a href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Delivery</b>Brought to your door</span></a></li>
+    <li><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><span><b>Dine in</b>Cold draft beer on tap</span></a></li>
+  </ul>
+</div></div>
 
-<!-- SIGNATURE ITEMS -->
+<div class="ticker" aria-hidden="true"><div class="ticker__run"><span>Hit a grand slam with every bite</span><span>Chicago tavern style</span><span>Handcrafted to order</span><span>So good it's going, going, gone</span><span>Cold draft beer</span><span>Hit a grand slam with every bite</span><span>Chicago tavern style</span><span>Handcrafted to order</span><span>So good it's going, going, gone</span><span>Cold draft beer</span></div></div>
+
+<!-- THE LINEUP -->
 <section class="sec lineup" id="lineup" aria-labelledby="lineup-h">
   <div class="wrap">
     <header class="sec__head">
       <p class="eyebrow">The Lineup</p>
-      <h2 id="lineup-h">Six pies that start every&nbsp;game</h2>
-      <p class="sec__sub">Our specialty pizzas, in batting order. Small, medium or large.</p>
+      <h2 id="lineup-h">Something for every&nbsp;fan</h2>
+      <p class="sec__sub">Our specialty pizzas, in batting order. <span class="swipehint">Swipe to see them all.</span></p>
     </header>
-
     <ol class="cards">
-      <li class="card reveal">
-        <figure class="dish dish--navy" role="img" aria-label="Photo placeholder: Grand Slam meat lovers pizza, close crop">
-          <img class="dish__art" src="img/dish-1.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Grand Slam, 45° angle, cheese pull</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="grand-slam">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/pie-grand-slam-420.avif 420w, img/pie-grand-slam-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/pie-grand-slam-800.webp" srcset="img/pie-grand-slam-420.webp 420w, img/pie-grand-slam-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="A meat lover's pizza seen from above" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">1</span>
           <h3>Grand Slam</h3>
           <p>Pepperoni, sausage, Canadian bacon and chorizo on house red sauce. The meat lover's pick.</p>
-          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--red">Most ordered</span></p>
+          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--red">Meat lover's</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Grand Slam</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="card reveal">
-        <figure class="dish dish--red" role="img" aria-label="Photo placeholder: Bases Loaded combo pizza, overhead">
-          <img class="dish__art" src="img/dish-2.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Bases Loaded, overhead, full pie</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="bases-loaded">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/pie-bases-loaded-420.avif 420w, img/pie-bases-loaded-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/pie-bases-loaded-800.webp" srcset="img/pie-bases-loaded-420.webp 420w, img/pie-bases-loaded-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="A combo pizza with olives and pepperoni being cut on a plate" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">2</span>
           <h3>Bases Loaded</h3>
           <p>Pepperoni, sausage, Canadian bacon, mushroom, red onion and bell peppers. The full combo.</p>
-          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag">Combo</span></p>
+          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag ">Combo</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Bases Loaded</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="card reveal">
-        <figure class="dish dish--cream" role="img" aria-label="Photo placeholder: Going Yard vegetarian pizza with fresh vegetables">
-          <img class="dish__art" src="img/dish-3.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Going Yard, bright veg, daylight</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="going-yard">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/pie-going-yard-420.avif 420w, img/pie-going-yard-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/pie-going-yard-800.webp" srcset="img/pie-going-yard-420.webp 420w, img/pie-going-yard-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="A vegetable pizza with tomato and olives in its box" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">3</span>
           <h3>Going Yard</h3>
           <p>Mushrooms, red onion, garlic, bell peppers, tomato and black olive. Crisp and fresh.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--green">Vegetarian</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Going Yard</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="card reveal">
-        <figure class="dish dish--red" role="img" aria-label="Photo placeholder: Barn Burner buffalo chicken pizza with jalapenos">
-          <img class="dish__art" src="img/dish-4.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Barn Burner, buffalo drizzle close-up</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="barn-burner">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/pie-barn-burner-420.avif 420w, img/pie-barn-burner-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/pie-barn-burner-800.webp" srcset="img/pie-barn-burner-420.webp 420w, img/pie-barn-burner-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="Close view of a pizza with jalape&ntilde;os and melted cheese" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">4</span>
           <h3>Barn Burner</h3>
-          <p>Buffalo sauce, chicken, jalapeños, chorizo and red onion, finished with a buffalo drizzle.</p>
+          <p>Buffalo sauce, chicken, jalape&ntilde;os, chorizo and red onion, finished with a buffalo drizzle.</p>
           <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag tag--red">Spicy</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Barn Burner</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="card reveal">
-        <figure class="dish dish--navy" role="img" aria-label="Photo placeholder: Fowl Ball barbecue chicken pizza">
-          <img class="dish__art" src="img/dish-5.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Fowl Ball, BBQ swirl, slice lifted</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="fowl-ball">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/pie-fowl-ball-420.avif 420w, img/pie-fowl-ball-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/pie-fowl-ball-800.webp" srcset="img/pie-fowl-ball-420.webp 420w, img/pie-fowl-ball-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="A chicken pizza seen from above" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">5</span>
           <h3>Fowl Ball</h3>
           <p>BBQ sauce base, chicken, red onion and mozzarella with a BBQ drizzle on top.</p>
-          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag">BBQ chicken</span></p>
+          <p class="card__foot"><span class="price">from <b>$16.99</b></span><span class="tag ">BBQ chicken</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Fowl Ball</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="card reveal">
-        <figure class="dish dish--cream" role="img" aria-label="Photo placeholder: one pound of wings with dipping sauce">
-          <img class="dish__art" src="img/dish-6.svg" alt="" width="400" height="400" loading="lazy" decoding="async">
-          <span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Wings, 1 lb, dry rub, with ranch</span><span class="slot__size">4:3 · 1200 × 900</span></span>
-        </figure>
+      <li class="card reveal" id="wings">
+        <figure class="shot"><picture><source type="image/avif" srcset="img/wings-420.avif 420w, img/wings-800.avif 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw"><img src="img/wings-800.webp" srcset="img/wings-420.webp 420w, img/wings-800.webp 800w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 78vw" width="800" height="600" alt="Chicken wings cooking in a pan" loading="lazy" decoding="async"></picture></figure>
         <div class="card__body">
           <span class="card__no" aria-hidden="true">6</span>
           <h3>Wings by the Pound</h3>
           <p>Oven roasted plain or buffalo dry rub, with one dipping sauce. Built for sharing.</p>
-          <p class="card__foot"><span class="price"><b>$10.99</b></span><span class="tag">Side</span></p>
+          <p class="card__foot"><span class="price"><b>$10.99</b></span><span class="tag ">Side</span></p>
+          <a class="card__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Wings by the Pound</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
     </ol>
+    <p class="sec__more"><a class="btn btn--navy" href="https://grandslamvista.com/menu/">See the full menu<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="fine">Sample prices. Photos are stand-ins until the restaurant's own are shot.</span></p>
+  </div>
+</section>
 
-    <p class="sec__more"><a class="btn btn--navy" href="#lineup">See the full menu<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="fine">Sample prices for this concept.</span></p>
+<!-- BUILD YOUR PIZZA -->
+<section class="sec build" id="build" aria-labelledby="build-h">
+  <div class="wrap build__in">
+    <div class="build__stage">
+      <picture class="build__still"><img src="img/pie-top-900.webp" srcset="img/pie-top-520.webp 520w, img/pie-top-900.webp 900w" sizes="(max-width: 899px) 92vw, 46vw" width="900" height="900" alt="A cheese and pepperoni pizza on a wooden board" loading="lazy" decoding="async"></picture>
+      <div class="build__gl" id="glBuild" aria-hidden="true"></div>
+    </div>
+    <div class="build__panel">
+      <p class="eyebrow">Create your own</p>
+      <h2 id="build-h">Build your pizza</h2>
+      <p class="sec__sub">Tap a topping and watch it land. Tap again to take it off.</p>
+      <div class="tops" role="group" aria-label="Toppings">
+          <button type="button" class="top" data-top="pepperoni" aria-pressed="true"><span class="top__dot top__dot--pepperoni" aria-hidden="true"></span>Pepperoni<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="sausage" aria-pressed="false"><span class="top__dot top__dot--sausage" aria-hidden="true"></span>Sausage<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="mushroom" aria-pressed="false"><span class="top__dot top__dot--mushroom" aria-hidden="true"></span>Mushrooms<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="pepper" aria-pressed="false"><span class="top__dot top__dot--pepper" aria-hidden="true"></span>Bell peppers<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="olive" aria-pressed="false"><span class="top__dot top__dot--olive" aria-hidden="true"></span>Black olives<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="onion" aria-pressed="false"><span class="top__dot top__dot--onion" aria-hidden="true"></span>Red onion<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+          <button type="button" class="top" data-top="jalapeno" aria-pressed="false"><span class="top__dot top__dot--jalapeno" aria-hidden="true"></span>Jalape&ntilde;os<span class="top__plus" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+      </div>
+      <div class="bill" aria-live="polite">
+        <p class="bill__line"><span>Large cheese pizza</span><span>$17.99</span></p>
+        <p class="bill__line"><span id="billTops">1 topping</span><span id="billTopsPrice">$2.00</span></p>
+        <p class="bill__total"><span>Your pizza</span><b id="billTotal">$19.99</b></p>
+      </div>
+      <a class="btn btn--red btn--lg build__go" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order this pizza</a>
+      <p class="fine">Sample prices. You pick the same toppings on the order page.</p>
+    </div>
   </div>
 </section>
 
 <!-- DEALS -->
 <section class="sec deals" id="deals" aria-labelledby="deals-h">
-  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1440 52" preserveAspectRatio="xMidYMin slice"><path d="M0 1h1440" stroke="#f3eee4" stroke-width="2" opacity=".5"/><path d="M0 0h60l-30 40Z" fill="#c8201a"/><path d="M60 0h60l-30 46Z" fill="#f3eee4"/><path d="M120 0h60l-30 40Z" fill="#e2a545"/><path d="M180 0h60l-30 46Z" fill="#f3eee4"/><path d="M240 0h60l-30 40Z" fill="#c8201a"/><path d="M300 0h60l-30 46Z" fill="#f3eee4"/><path d="M360 0h60l-30 40Z" fill="#e2a545"/><path d="M420 0h60l-30 46Z" fill="#f3eee4"/><path d="M480 0h60l-30 40Z" fill="#c8201a"/><path d="M540 0h60l-30 46Z" fill="#f3eee4"/><path d="M600 0h60l-30 40Z" fill="#e2a545"/><path d="M660 0h60l-30 46Z" fill="#f3eee4"/><path d="M720 0h60l-30 40Z" fill="#c8201a"/><path d="M780 0h60l-30 46Z" fill="#f3eee4"/><path d="M840 0h60l-30 40Z" fill="#e2a545"/><path d="M900 0h60l-30 46Z" fill="#f3eee4"/><path d="M960 0h60l-30 40Z" fill="#c8201a"/><path d="M1020 0h60l-30 46Z" fill="#f3eee4"/><path d="M1080 0h60l-30 40Z" fill="#e2a545"/><path d="M1140 0h60l-30 46Z" fill="#f3eee4"/><path d="M1200 0h60l-30 40Z" fill="#c8201a"/><path d="M1260 0h60l-30 46Z" fill="#f3eee4"/><path d="M1320 0h60l-30 40Z" fill="#e2a545"/><path d="M1380 0h60l-30 46Z" fill="#f3eee4"/></svg></div>
   <div class="wrap">
     <header class="sec__head sec__head--light">
       <p class="eyebrow">Game-Day Deals</p>
       <h2 id="deals-h">Pick your ticket</h2>
-      <p class="sec__sub">Four bundles, priced for two people up to the whole crew.</p>
+      <p class="sec__sub">Four bundles, for two people up to the whole crew.</p>
     </header>
-
     <ul class="tickets" aria-label="Meal deals">
       <li class="ticket reveal">
-        <div class="ticket__main">
-          <p class="ticket__for">For two</p>
-          <h3>Double Play</h3>
-          <p>Small 2-topping pizza, 6 wings or 4 tenders, and 2 pints of select draft beer.</p>
-        </div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>29<sup>.99</sup></span><a class="ticket__go" href="#order">Order<span class="sr"> Double Play</span></a></div>
+        <div class="ticket__main"><p class="ticket__for">For two</p><h3>Double Play</h3><p>Small 2-topping pizza, 6 wings or 4 tenders, and 2 pints of select draft beer.</p></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>29<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Double Play</span></a></div>
       </li>
       <li class="ticket reveal">
-        <div class="ticket__main">
-          <p class="ticket__for">Family</p>
-          <h3>The 4-Bagger</h3>
-          <p>Medium 2-topping pizza, small garden salad, garlic bread and 1 lb of spaghetti.</p>
-        </div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>39<sup>.99</sup></span><a class="ticket__go" href="#order">Order<span class="sr"> The 4-Bagger</span></a></div>
+        <div class="ticket__main"><p class="ticket__for">Family</p><h3>The 4-Bagger</h3><p>Medium 2-topping pizza, small garden salad, 4-piece garlic bread and 1 lb of spaghetti.</p></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>39<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/">Order<span class="sr"> The 4-Bagger</span></a></div>
       </li>
       <li class="ticket ticket--hot reveal">
-        <div class="ticket__main">
-          <p class="ticket__for">Kickoff <span class="ticket__flag">Fan favourite</span></p>
-          <h3>Game Day</h3>
-          <p>Large 2-topping pizza, 8 wings or 6 tenders, and a pitcher of select draft beer.</p>
-        </div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>49<sup>.99</sup></span><a class="ticket__go" href="#order">Order<span class="sr"> Game Day</span></a></div>
+        <div class="ticket__main"><p class="ticket__for">Kickoff</p><h3>Game Day</h3><p>Large 2-topping pizza, 8 wings or 6 tenders, and a pitcher of select draft beer.</p></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>49<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Game Day</span></a></div>
       </li>
       <li class="ticket reveal">
-        <div class="ticket__main">
-          <p class="ticket__for">The crew</p>
-          <h3>Watch Party Pack</h3>
-          <p>Two large 2-topping pizzas, large garden salad, and 12 wings or 8 tenders.</p>
-        </div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>69<sup>.99</sup></span><a class="ticket__go" href="#order">Order<span class="sr"> Watch Party Pack</span></a></div>
+        <div class="ticket__main"><p class="ticket__for">The crew</p><h3>Watch Party Pack</h3><p>Two large 2-topping pizzas, large garden salad, and 12 wings or 8 tenders.</p></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>69<sup>.99</sup></span><a class="ticket__go" href="https://grandslamvista.com/order/">Order<span class="sr"> Watch Party Pack</span></a></div>
       </li>
     </ul>
-    <p class="fine fine--light">Sample prices for this concept. Beer for guests 21 and over.</p>
+    <p class="fine fine--light">Sample prices. Beer for guests 21 and over.</p>
   </div>
 </section>
 
@@ -243,65 +286,52 @@
   <div class="wrap rewards__in">
     <div class="rewards__copy">
       <p class="eyebrow">Grand Slam Rewards</p>
-      <h2 id="rewards-h">Join today. Your first medium pizza is on&nbsp;us.</h2>
-      <ul class="perks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>1 point for every $1.</b> Points add up on every order.</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>Birthday bonus.</b> A treat on your big day.</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>Member-only deals.</b> First look at new specials.</span></li>
-      </ul>
-
+      <h2 id="rewards-h">Sign up and score&nbsp;big</h2>
+      <p class="sec__sub">Join today and your first medium pizza is on us. No questions asked.</p>
+      <ol class="bases">
+        <li><b>Eat pizza</b></li><li><b>Earn points</b></li><li><b>Get rewards</b></li>
+      </ol>
       <!-- DerbyFlow plugs in here: swap the action for the DerbyFlow sign-up endpoint, keep the field name -->
       <form class="join" id="join" action="#rewards" method="post" data-derbyflow="rewards-signup" data-derbyflow-location="vista" novalidate>
         <label for="join-phone">Mobile number</label>
         <div class="join__row">
-          <input id="join-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(760) 555-0100" required aria-describedby="join-help">
+          <input id="join-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-describedby="join-help">
           <button class="btn btn--red" type="submit">Join free</button>
         </div>
-        <p class="join__help" id="join-help">Free to join. We text one code to confirm it is you.</p>
+        <p class="join__help" id="join-help">Free to join. This concept form does not send your number anywhere.</p>
         <p class="join__done" id="join-done" role="status" hidden></p>
       </form>
     </div>
-
-    <div class="scorecard reveal" aria-label="How rewards add up">
-      <p class="scorecard__title"><span>Rewards scorecard</span><span>Member since today</span></p>
-      <ol class="innings" aria-label="Example progress: 3 of 9 visits">
-        <li class="on" data-hit><span>1</span></li><li class="on" data-hit><span>2</span></li><li class="on" data-hit><span>3</span></li>
-        <li><span>4</span></li><li><span>5</span></li><li><span>6</span></li>
-        <li><span>7</span></li><li><span>8</span></li><li class="prize"><span>9</span></li>
-      </ol>
-      <dl class="scorecard__totals">
-        <div><dt>Points</dt><dd data-count="148">148</dd></div>
-        <div><dt>Next reward</dt><dd>Free wings</dd></div>
-        <div><dt>To go</dt><dd>52 pts</dd></div>
-      </dl>
-      <p class="scorecard__note">Example card. Live points come from DerbyFlow.</p>
+    <div class="catch" id="catch" aria-hidden="true">
+      <svg viewBox="0 0 420 320" class="catch__art">
+        <path class="catch__arc" d="M20 250 C 110 20, 250 10, 318 150" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".35"/>
+        <g class="catch__glove">
+          <path d="M262 232c-18-22-22-58-10-84 4-10 16-10 20 0l6 18 2-52c0-14 20-14 22 0l2 44 6-56c2-14 22-12 22 2l-2 58 10-46c4-13 22-9 20 5l-10 62c14-14 30-22 38-12 6 8-4 18-14 28-16 16-22 40-44 56-24 16-52 6-70-23Z" fill="#8A4B1F"/>
+          <path d="M270 160c8 20 10 44 4 64M304 164l-4 52M330 168l-10 50M354 178l-18 44" fill="none" stroke="#5E2F10" stroke-width="3" stroke-linecap="round"/>
+          <path d="M268 236c20 18 52 22 78 2" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <ellipse cx="312" cy="212" rx="30" ry="24" fill="#6B3614"/>
+        </g>
+        <g class="catch__ball"><circle r="17" fill="#FBF8F2" stroke="#0B1F3A" stroke-width="1.5"/><path d="M-9 -13c6 8 6 18 0 26M9 -13c-6 8-6 18 0 26" fill="none" stroke="#C8201A" stroke-width="1.6"/></g>
+      </svg>
+      <p class="catch__prize"><span>Caught it</span>Free medium pizza</p>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="sec reviews" id="reviews" aria-labelledby="reviews-h">
-  <div class="wrap">
-    <header class="sec__head">
-      <p class="eyebrow">From the stands</p>
-      <h2 id="reviews-h">Vista keeps coming&nbsp;back</h2>
-      <p class="sec__sub"><span class="stars" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span> Rated excellent across 424 Google reviews.</p>
-    </header>
-    <div class="quotes">
-      <figure class="quote quote--big reveal">
-        <blockquote><p>Loaded with toppings and the veggies are always fresh. You can taste the difference.</p></blockquote>
-        <figcaption><b>Sample review</b>Regular, veggie pie fan</figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote><p>The staff treated us like family. We are bringing the kids next time.</p></blockquote>
-        <figcaption><b>Sample review</b>First visit</figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote><p>Great beer list for us, arcade games for the kids. Easy night out.</p></blockquote>
-        <figcaption><b>Sample review</b>Family of four</figcaption>
-      </figure>
-    </div>
-    <p class="fine">Sample wording for this concept. The live site would pull real Google reviews.</p>
+<!-- BENCHWARMERS -->
+<section class="club" aria-labelledby="club-h">
+  <div class="club__bg"><picture><source type="image/avif" srcset="img/taps-640.avif 640w, img/taps-1024.avif 1024w" sizes="100vw"><img src="img/taps-1024.webp" srcset="img/taps-640.webp 640w, img/taps-1024.webp 1024w" sizes="100vw" width="1024" height="576" alt="" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap club__in">
+    <p class="eyebrow">Benchwarmers Beer Club</p>
+    <h2 id="club-h">A cold one, every week, all&nbsp;year</h2>
+    <ul class="perks perks--club">
+      <li><svg class="i" aria-hidden="true"><use href="#i-beer"/></svg><span>One free 22oz beer every week for a full year</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>A 22oz pour for the price of a 16oz</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>The official Benchwarmers Club T-shirt</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Member events, deals and perks all year</span></li>
+    </ul>
+    <a class="btn btn--line" href="https://grandslamvista.com/benchwarmers/">Join the club<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="fine fine--light">For guests 21 and over.</p>
   </div>
 </section>
 
@@ -313,69 +343,47 @@
       <h2 id="visit-h">Come by the&nbsp;ballpark</h2>
       <address class="addr">
         <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-        <span>Grand Slam Pizza<br>Vista, California<br><small>Street address goes here on the live site.</small></span>
+        <span>Grand Slam Pizza<br>1910 Shadowridge Dr #101<br>Vista, CA 92081</span>
       </address>
       <div class="visit__btns">
-        <a class="btn btn--navy" href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Slam+Pizza+Vista+CA" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
-        <a class="btn btn--line-dark" href="tel:+17605550142"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a>
+        <a class="btn btn--navy" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+        <a class="btn btn--line-dark" data-call hidden href="#visit"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a>
+        <a class="btn btn--line-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Reviews</a>
       </div>
-
+    </div>
+    <div class="board">
+      <p class="board__now"><span class="dot" id="openDot2" aria-hidden="true"></span><span id="openBig">Open daily from 11:00 am</span></p>
       <table class="hours" aria-label="Opening hours">
-        <caption><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Hours <span class="fine">Sample hours</span></caption>
+        <caption><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Hours</caption>
         <tbody>
-          <tr data-day="1"><th scope="row">Mon</th><td>11:00 am to 9:00 pm</td></tr>
-          <tr data-day="2"><th scope="row">Tue</th><td>11:00 am to 9:00 pm</td></tr>
-          <tr data-day="3"><th scope="row">Wed</th><td>11:00 am to 9:00 pm</td></tr>
-          <tr data-day="4"><th scope="row">Thu</th><td>11:00 am to 9:00 pm</td></tr>
-          <tr data-day="5"><th scope="row">Fri</th><td>11:00 am to 10:00 pm</td></tr>
-          <tr data-day="6"><th scope="row">Sat</th><td>11:00 am to 10:00 pm</td></tr>
-          <tr data-day="0"><th scope="row">Sun</th><td>11:00 am to 9:00 pm</td></tr>
+          <tr data-day="1"><th scope="row">Mon</th><td>11:00 am to 8:00 pm</td></tr>
+          <tr data-day="2"><th scope="row">Tue</th><td>11:00 am to 8:00 pm</td></tr>
+          <tr data-day="3"><th scope="row">Wed</th><td>11:00 am to 8:00 pm</td></tr>
+          <tr data-day="4"><th scope="row">Thu</th><td>11:00 am to 8:00 pm</td></tr>
+          <tr data-day="5"><th scope="row">Fri</th><td>11:00 am to 9:00 pm</td></tr>
+          <tr data-day="6"><th scope="row">Sat</th><td>11:00 am to 9:00 pm</td></tr>
+          <tr data-day="0"><th scope="row">Sun</th><td>11:00 am to 8:00 pm</td></tr>
         </tbody>
       </table>
     </div>
-
-    <figure class="map reveal">
-      <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn street map with a pin, standing in for the live map">
-        <rect width="600" height="520" fill="#E7E0D2"/>
-        <g stroke="#FBF8F2" stroke-linecap="round"><path d="M-20 150 620 110" stroke-width="26"/><path d="M-20 360 620 400" stroke-width="18"/><path d="M130-20 170 540" stroke-width="18"/><path d="M420-20 380 540" stroke-width="26"/><path d="M-20 255 620 250" stroke-width="10"/><path d="M270-20 280 540" stroke-width="10"/><path d="M520-20 540 540" stroke-width="10"/></g>
-        <path d="M190 170h180v70H190z" fill="#CFE0BF"/><path d="M440 290h120v80H440z" fill="#D8D0C0"/>
-        <circle class="map__pulse" cx="330" cy="278" r="10" fill="none" stroke="#C8201A" stroke-width="3"/><g class="map__pin" transform="translate(330 250)"><path d="M0 28s-22-19-22-36a22 22 0 0 1 44 0c0 17-22 36-22 36Z" fill="#C8201A"/><circle cy="-8" r="8" fill="#FBF8F2"/></g>
-      </svg>
-      <figcaption><b>Map slot</b>Live Google Map, pin on the restaurant, tap to open directions.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- CATERING -->
 <section class="sec catering" id="catering" aria-labelledby="catering-h">
   <div class="wrap catering__in">
-    <figure class="dish dish--tall reveal" role="img" aria-label="Photo placeholder: a catering spread of pizzas, wings and salad on a long table with people serving themselves">
-      <img class="dish__art dish__art--table" src="img/catering.svg" alt="" width="400" height="500" loading="lazy" decoding="async"><span class="slot__tag">Photo slot</span><span class="dish__note"><span class="slot__what">Catering spread on a long table, hands reaching in</span><span class="slot__size">4:5 · 1200 × 1500</span></span>
-    </figure>
+    <figure class="shot shot--tall reveal"><picture><source type="image/avif" srcset="img/catering-480.avif 480w, img/catering-800.avif 800w" sizes="(min-width: 768px) 40vw, 92vw"><img src="img/catering-800.webp" srcset="img/catering-480.webp 480w, img/catering-800.webp 800w" sizes="(min-width: 768px) 40vw, 92vw" width="800" height="1000" alt="A large loaded pizza in an open box, ready to go" loading="lazy" decoding="async"></picture></figure>
     <div class="catering__copy">
-      <p class="eyebrow">Catering and large orders</p>
+      <p class="eyebrow">Catering and fundraisers</p>
       <h2 id="catering-h">Feeding the whole&nbsp;team?</h2>
-      <p class="sec__sub">Office lunches, team parties, fundraisers. Tell us the head count and we handle the rest.</p>
-
-      <div class="sizer" role="group" aria-labelledby="sizer-h">
-        <p class="sizer__h" id="sizer-h">How many people?</p>
-        <div class="sizer__pick">
-          <button type="button" class="chip" data-n="10" aria-pressed="false">10</button>
-          <button type="button" class="chip is-on" data-n="25" aria-pressed="true">25</button>
-          <button type="button" class="chip" data-n="50" aria-pressed="false">50</button>
-          <button type="button" class="chip" data-n="100" aria-pressed="false">100</button>
-        </div>
-        <p class="sizer__out" id="sizerOut" aria-live="polite"><b>10 large pizzas</b>, 5 lb of wings and 2 large salads feed about 25.</p>
-      </div>
-
+      <p class="sec__sub">Office lunches, team parties and fundraisers. Tell us the head count and we will send a quote.</p>
       <ul class="perks perks--row">
         <li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Any size group</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>On time</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Custom menus</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Pizza, wings and salads</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span>Fundraiser nights</span></li>
       </ul>
       <div class="visit__btns">
-        <a class="btn btn--red" href="#catering">Get a catering quote</a>
-        <a class="btn btn--line-dark" href="tel:+17605550142"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call to plan</a>
+        <a class="btn btn--red" href="https://grandslamvista.com/catering/">Request a catering quote</a>
       </div>
     </div>
   </div>
@@ -387,25 +395,26 @@
   <div class="wrap foot__in">
     <div class="foot__brand">
       <p class="foot__name">Grand Slam Pizza</p>
-      <p>Vista, California<br><a href="tel:+17605550142">(760) 555-0142</a> <span class="fine fine--light">sample number</span></p>
+      <p>1910 Shadowridge Dr #101<br>Vista, CA 92081</p>
     </div>
     <nav class="foot__nav" aria-label="Footer">
-      <a href="#lineup">Menu</a><a href="#deals">Deals</a><a href="#rewards">Rewards</a><a href="#catering">Catering</a><a href="#visit">Hours and location</a>
+      <a href="#lineup">Menu</a><a href="#build">Build a pizza</a><a href="#deals">Deals</a><a href="#rewards">Rewards</a><a href="#catering">Catering</a><a href="#visit">Hours and location</a>
     </nav>
-    <a class="btn btn--red foot__cta" href="#order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
+    <a class="btn btn--red foot__cta" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order Online</a>
   </div>
   <div class="wrap foot__legal">
-    <p><b>Concept redesign by Greatodeal.</b> This is a design concept, not the official Grand Slam Pizza website. Menu names are used as sample content and all prices and hours are samples.</p>
+    <p><b>Concept redesign by Greatodeal.</b> This is a design concept, not the official Grand Slam Pizza website. Address, hours and menu names come from grandslamvista.com; prices shown are sample prices. Photos are openly licensed stand-ins (<a href="credits.html">photo credits</a>).</p>
   </div>
 </footer>
 
 <!-- phones: the three things people came for, always in reach -->
 <nav class="dock" aria-label="Quick actions">
-  <a class="dock__main" href="#order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order</a>
-  <a href="tel:+17605550142"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Slam+Pizza+Vista+CA" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+  <a class="dock__main" href="https://grandslamvista.com/order/"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Order</a>
+  <a data-call hidden href="#visit"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a data-nocall href="#lineup"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
 </nav>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>

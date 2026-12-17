@@ -55,15 +55,15 @@ One accent does the work: red means "order". It is not used for decoration next 
 
 ## Motion
 
-Movement is there to guide the eye, not to decorate. Every one is switched off for visitors who ask their device for less motion.
+Movement is there to guide the eye and to make the food look hot, not to decorate. All of it is switched off for visitors who ask their device for less motion.
 
-- Headline lines rise in one after another; the hero pizza turns into place and one slice slides out.
-- The pizza keeps turning slowly as you scroll; a thin line on top shows how far down the page you are.
-- A running red band under the hero repeats the house lines. It stops when the mouse is on it and when it is off screen.
-- Cards and tickets rise in one after another as they are reached; a card's dish turns on hover; a ticket tilts.
-- The rewards scorecard fills inning by inning and the points count up when it is first seen.
-- The map pin drops in and pulses three times.
+- **The pitch.** The pizza flies in like a pitched ball, spins, lands on the board and settles. Steam rises, the cheese glistens.
+- **The replay.** Scrolling moves the camera: low and close while one slice pulls away and the cheese stretches, then up high while the toppings drop on. Each topping step lights the menu card it belongs to.
+- **Build your pizza.** A tapped topping drops with a bounce and the price ticks up.
+- **The catch.** In rewards, a ball arcs into a glove and "Free medium pizza" appears once. It is part of the page, never a pop-up.
+- A running red band repeats the house lines; cards and tickets rise in as they are reached.
+- The 3D never sits on top of a button, and the Order button never waits for it.
 
 ## Pictures
 
-Until the real photos arrive, each photo slot holds a flat drawn dish in the brand colours, still marked "Photo slot" with the shot and size. They are stand-ins, drawn by us, not the restaurant's photos.
+The pizza in the hero, the story and the builder is drawn live in 3D, made in code for this concept: no bought models or templates. The other photos are free stand-ins (CC0, listed on the credits page) in the same warm grade, to be replaced with the restaurant's own.

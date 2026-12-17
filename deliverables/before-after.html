@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Grand Slam Pizza: Before vs After</title><link rel="stylesheet" href="doc.css">
 <style>
-.top { display: grid; grid-template-columns: 1fr 1.55in 1.55in; gap: 14px; align-items: start; margin-bottom: 12px; }
+.top { display: grid; grid-template-columns: 1fr 1.3in 1.3in; gap: 14px; align-items: start; margin-bottom: 10px; }
 .shot { margin: 0; } .shot img { width: 100%; display: block; border: 2px solid #0b1f3a; border-radius: 6px; }
 .shot figcaption { font: 700 8pt/1 "Barlow Condensed"; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; color: #4a5568; }
 .shot.after figcaption { color: #c8201a; }
@@ -8,35 +8,53 @@
 .num { background: #fbf8f2; border: 2px solid #0b1f3a; border-radius: 6px; padding: 8px 10px; }
 .num dt { font: 700 7.6pt/1.1 "Barlow Condensed"; letter-spacing: .12em; text-transform: uppercase; color: #4a5568; }
 .num dd { margin: 4px 0 0; font: 400 15pt/1 "Alfa Slab One"; color: #c8201a; } .num dd small { font: 400 8.5pt "Barlow"; color: #4a5568; display: block; margin-top: 3px; }
-.lead { font-size: 11pt; max-width: 46ch; }
-table { width: 100%; border-collapse: collapse; }
+.lead { font-size: 10.6pt; max-width: 50ch; }
+table { width: 100%; border-collapse: collapse; margin-top: 2px; }
 th { font: 700 8.5pt/1 "Barlow Condensed"; letter-spacing: .14em; text-transform: uppercase; text-align: left; padding: 6px 8px; background: #0b1f3a; color: #f3eee4; }
-th:first-child { width: 22px; } td { padding: 6px 8px; vertical-align: top; border-bottom: 1px solid #c9bfab; font-size: 9.6pt; line-height: 1.34; }
-td:first-child { font: 400 12pt/1.1 "Alfa Slab One"; color: #c8201a; } td:nth-child(2) { width: 46%; } td b { color: #0b1f3a; }
+td { padding: 3.4px 8px; vertical-align: top; border-bottom: 1px solid #c9bfab; font-size: 9.2pt; line-height: 1.26; }
+td:nth-child(2), th:nth-child(2) { width: 24%; } td:nth-child(3), th:nth-child(3) { width: 30%; }
+td:nth-child(3) { color: #0b1f3a; font-weight: 600; } td:nth-child(3) b { color: #c8201a; }
+td small { color: #4a5568; font-weight: 400; }
+h2 { font: 700 9pt/1 "Barlow Condensed"; letter-spacing: .16em; text-transform: uppercase; color: #c8201a; margin: 8px 0 4px; }
+ul.keep { margin: 0; padding-left: 16px; font-size: 9.4pt; line-height: 1.38; columns: 2; column-gap: 22px; } ul.keep li { break-inside: avoid; margin-bottom: 2px; }
 </style></head><body><div class="page">
-<header><div><p class="eyebrow">Concept redesign · Homepage</p><h1>Grand Slam Pizza: Before vs After</h1></div><p class="by">Greatodeal<br>December 2026</p></header>
+<header><div><p class="eyebrow">Concept redesign · Homepage · Version 3</p><h1>Grand Slam Pizza: Before vs After</h1></div><p class="by">Greatodeal<br>December 2026</p></header>
 <div class="top">
   <div>
-    <p class="lead">The current site has the brand and the content. What it lacks is order: on a phone, the first screen sells rewards before food, and the page is slow. The concept keeps the brand and fixes the order.</p>
+    <p class="lead">The current site has a strong brand. What costs it orders is speed: on a phone a loading screen covers the page for the first seven seconds, and Order sits inside the menu. The concept keeps the brand, adds a live 3D pizza, and still loads about three times faster.</p>
     <dl class="nums">
-      <div class="num"><dt>Main content shows in</dt><dd>6.2 s → 2.6 s<small>simulated slow 4G phone</small></dd></div>
-      <div class="num"><dt>Files loaded</dt><dd>148 → 14<small>requests on first load</small></dd></div>
-      <div class="num"><dt>Accessibility</dt><dd>96 → 100<small>Lighthouse score</small></dd></div>
+      <div class="num"><dt>Phone speed score</dt><dd>34 → 98<small>Lighthouse Performance, out of 100</small></dd></div>
+      <div class="num"><dt>Main content shows in</dt><dd>7.0 → 2.3 s<small>same simulated slow 4G phone</small></dd></div>
+      <div class="num"><dt>Taps to reach ordering</dt><dd>2 → 1<small>from the first phone screen</small></dd></div>
     </dl>
   </div>
-  <figure class="shot"><img src="before-phone.jpg" alt="Current site, first screen on a phone"><figcaption>Before · first screen</figcaption></figure>
+  <figure class="shot"><img src="before-phone.jpg" alt="Current site, first screen on a phone once loaded"><figcaption>Before · first screen</figcaption></figure>
   <figure class="shot after"><img src="after-phone.jpg" alt="Concept, first screen on a phone"><figcaption>After · first screen</figcaption></figure>
 </div>
 <table>
-<thead><tr><th></th><th>Problem on the current site</th><th>How the concept fixes it</th></tr></thead>
+<thead><tr><th>Measured</th><th>Current site</th><th>Concept, with the 3D on</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><b>No clear first message.</b> The hero is a rotating slider. On a phone the first slide is a rewards offer; the food promise and Order Online are on a later slide.</td><td>One fixed hero: a food promise, <b>Order Online</b> as the single red action, View Menu as the second. Nothing rotates.</td></tr>
-<tr><td>2</td><td><b>Ordering on a phone takes effort.</b> No always-visible order button; Order Now sits inside the menu.</td><td>A fixed bottom bar with <b>Order, Call, Directions</b>, always in thumb reach. Every button is 48px tall or more.</td></tr>
-<tr><td>3</td><td><b>Loyalty is loud but unclear.</b> Rewards appears as two slides, a top banner, a section and a pop-up, each with different wording.</td><td>One rewards block with one offer, three perks and a one-field sign-up, shown as a scorecard. Built to plug into <b>DerbyFlow</b> (form hook in place).</td></tr>
-<tr><td>4</td><td><b>Slow on phones.</b> 148 files, about 770 KB of scripts and 8 font families. Performance score 37.</td><td>Static page: 16 files, 333 KB in total, fonts hosted with the site, 7 KB of script. Main content shows in 2.6 s against 6.2 s. Accessibility 100.</td></tr>
-<tr><td>5</td><td><b>Flat hierarchy.</b> 86 second-level headings on the homepage and many type styles competing, so nothing leads the eye.</td><td>One H1, one H2 per section, three type families with fixed jobs (signage, labels, body) and one spacing scale.</td></tr>
-<tr><td>6</td><td><b>Basics are missing from the homepage.</b> No tap-to-call number, no opening hours and no address in the page text.</td><td>"Open now until 10 pm" in the top strip (worked out live), a hours table with today marked, tap-to-call and directions.</td></tr>
-<tr><td>7</td><td><b>The brand idea stops at the artwork.</b> The baseball theme is in the pictures, but the deal and menu cards are standard boxes.</td><td>The brand idea is built into the layout: a numbered <b>Lineup</b>, deals as <b>ticket stubs</b>, hours as a line score, pinstripes instead of gradients.</td></tr>
+<tr><td>Performance score, phone</td><td>34 <small>(runs: 34, 36, 29)</small></td><td><b>98</b> <small>(runs: 98, 97, 98)</small></td></tr>
+<tr><td>Performance score, computer</td><td>43 <small>(50, 41, 43)</small></td><td><b>100</b> <small>(100, 99, 100)</small></td></tr>
+<tr><td>Accessibility score</td><td>96 phone, 93 computer</td><td><b>100</b> on both</td></tr>
+<tr><td>Best practices score</td><td>79 phone, 78 computer</td><td><b>100</b> on both</td></tr>
+<tr><td>SEO score</td><td>92</td><td><b>100</b> <small>when search engines are allowed in; the concept itself is kept out of search on purpose, which scores 63</small></td></tr>
+<tr><td>Main content visible, phone</td><td>7.0 s</td><td><b>2.3 s</b></td></tr>
+<tr><td>Page ready to use, phone</td><td>15.5 s</td><td><b>2.3 s</b></td></tr>
+<tr><td>Time the page is frozen while loading, phone</td><td>1.8 s</td><td><b>0 s</b> <small>the 3D runs in the background</small></td></tr>
+<tr><td>Page weight, phone</td><td>2,779 KB in 150 files</td><td><b>393 KB</b> in 13 files <small>(138 KB of that is the 3D)</small></td></tr>
+<tr><td>Loading screen over the page</td><td>Until 7.3 to 8.2 s</td><td><b>None</b></td></tr>
+<tr><td>Order button on the first phone screen</td><td>None; it is inside the menu</td><td><b>Two</b>: Order Online and the fixed bottom bar</td></tr>
+<tr><td>Moving slider in the hero</td><td>4 slides, changes every 5 s</td><td><b>None</b>; one fixed message</td></tr>
 </tbody></table>
-<p class="foot">Numbers measured on 17 December 2026 with Lighthouse (phone settings, from our office connection); they will vary a little from run to run. "Before" is grandslamvista.com as it was that day. The concept uses sample prices, sample hours and marked photo slots; it is a design concept by Greatodeal, not the restaurant's official site.</p>
+<h2>Kept from the current site, and what is new</h2>
+<ul class="keep">
+<li>Navy, red and cream, the game-day mood, and "So good it's going, going, gone".</li>
+<li>The Lineup, the deals, rewards and the beer club, with the same names.</li>
+<li>New: a 3D pizza that is pitched in, a slice pull and toppings as you scroll.</li>
+<li>New: Build your pizza, with a live price and one button to order.</li>
+<li>New: a fixed phone bar with Order, Call and Directions (Call shows once the number is confirmed).</li>
+<li>Rewards is a slim banner and one section. No pop-ups.</li>
+</ul>
+<p class="foot">Measured on 17 December 2026 with Lighthouse 12, three runs each, middle value shown. The current site was measured live at grandslamvista.com. The concept was measured on our own machine with the same simulated slow 4G phone, before going live, so its numbers can move a little on the live address. Lighthouse does not count the 3D file, so we added its 138 KB to the page weight ourselves. The concept uses sample prices and stand-in photos; it is a design concept by Greatodeal, not the restaurant's official site.</p>
 </div></body></html>

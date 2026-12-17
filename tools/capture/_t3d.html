@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;background:transparent}#stage{height:500vh;position:relative}#pin{position:sticky;top:0;height:100vh}#host{position:absolute;inset:0}.gl{width:100%;height:100%;display:block}</style>
+<div id="stage"><div id="pin"><div id="host"></div></div></div>
+<script type="module">
+let t = 0; window.__gsNow = () => t; window.__set = (x) => { t = x * 1000; };
+const q = new URLSearchParams(location.search);
+const m = await import('./js/scene.js');
+window.api = await m.init({ host: document.getElementById('host'), stage: document.getElementById('stage'), shot: { oy: +(q.get('oy') || 0), fit: +(q.get('fit') || 0) || undefined } });
+if (q.get('mode') === 'build') { api.build((q.get('tops') || 'pepperoni').split(',')); const h = document.getElementById('host'); h.remove(); document.body.prepend(h); h.style.cssText = 'position:fixed;inset:0'; api.mount(h, 'build'); }
+window.__ok = true;
+</script>

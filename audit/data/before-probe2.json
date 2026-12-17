@@ -1,0 +1,43 @@
+{
+ "runs": [
+  {
+   "commit": 1.3,
+   "loader_first_seen": null,
+   "loader_gone": null,
+   "popup": null
+  },
+  {
+   "commit": 1.0,
+   "loader_first_seen": null,
+   "loader_gone": null,
+   "popup": null
+  },
+  {
+   "commit": 1.2,
+   "loader_first_seen": null,
+   "loader_gone": null,
+   "popup": null
+  }
+ ],
+ "taps": [
+  {
+   "order links on first screen": []
+  },
+  {
+   "after opening the menu (tap 1)": [
+    "ORDER NOW"
+   ]
+  },
+  {
+   "order page first screen text": "More Sign in GRAND SLAM PIZZA MENU 1910 Shadowridge Dr, #101, Vista, CA 92081 Opens 11:00 AM PST Pickup · Tomorrow 11:00 AM OUR LATEST SPECIAL... THE 4-BAGGER FAMILY DEAL SPECIAL Medium 2-Topping Pizza, Small Garden Salad, 4-Piece Garlic Bread & 1 lb Spaghetti with Marinara or Meat Sauce ORDER NOW A",
+   "covering": [
+    {
+     "share": 100,
+     "id": "",
+     "cls": "ord-closed-back",
+     "text": "ORDERS ARE CLOSED RIGHT NOW We open again tomorrow at 11:00 AM PST. SCHEDULE AN ORDER"
+    }
+   ]
+  }
+ ]
+}

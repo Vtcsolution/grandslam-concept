@@ -1,0 +1,285 @@
+{
+ "mobile": {
+  "timeline": [
+   {
+    "t": 3.9,
+    "covering": []
+   },
+   {
+    "t": 3.9,
+    "covering": []
+   },
+   {
+    "t": 4.6,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 4.6,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 4.8,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 6.1,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 8.1,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 11.1,
+    "covering": []
+   },
+   {
+    "t": 15.0,
+    "covering": []
+   },
+   {
+    "t": 20.1,
+    "covering": []
+   }
+  ],
+  "facts": {
+   "title": "Best Pizza in Vista | Grand Slam Pizza | Pizza near me",
+   "titleLen": 54,
+   "desc": "Grand Slam Pizza in Vista serves Chicago tavern style pizza, fresh salads, and wings. Order online for pickup or delivery, or request a catering quote.",
+   "canonical": "https://grandslamvista.com/",
+   "og": 8,
+   "lang": "en-US",
+   "h1": [
+    "THE BEST PIZZA"
+   ],
+   "h2count": 86,
+   "h3count": 27,
+   "h2sample": [
+    "Join Rewards",
+    "Get A Free Medium Pizza now!!",
+    "SIGN UP & SCORE BIG",
+    "EARN POINTS.",
+    "SCORE MORE.",
+    "EAT PIZZA",
+    "EARN POINTS",
+    "GET REWARDS",
+    "SIGN UP & SCORE BIG",
+    "Join Today!",
+    "NO QUESTIONS ASKED.",
+    "JUST SIGN UP FOR REWARDS."
+   ],
+   "schema": [
+    "Restaurant",
+    "WebSite",
+    "WebPage"
+   ],
+   "images": 107,
+   "noAlt": 43,
+   "telLinks": [],
+   "mapLinks": [],
+   "addressInText": false,
+   "phoneInText": [],
+   "orderLinks": 13,
+   "orderInFirstScreen": [],
+   "sliders": [
+    {
+     "cls": "elementor-element elementor-element-a4b0982 elementor-widget__width-initial elem",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"a8edbb1\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0254023\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0ebc4ec\"},{\"slide_title\":\"Slide #3\",\"_id\":\"721d5c0\"}],\"slides_to_show\":\"1\",\"slides_to_show_tablet\":\"1\",\"slides_to_show_mobile\":\"1\",\"autoplay\":\"yes\",\"autoplay_speed\":5000,\"pause_on_hover\":\"yes\",\"pause_on_interaction\":\"yes\",\"infinite\":\"yes\",\"speed\":500,\"offset_sid",
+     "slides": 4
+    },
+    {
+     "cls": "e-n-carousel swiper swiper-initialized swiper-horizontal swiper-ios",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"a8edbb1\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0254023\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0ebc4ec\"},{\"slide_title\":\"Slide #3\",\"_id\":\"721d5c0\"}],\"slides_to_show\":\"1\",\"slides_to_show_tablet\":\"1\",\"slides_to_show_mobile\":\"1\",\"autoplay\":\"yes\",\"autoplay_speed\":5000,\"pause_on_hover\":\"yes\",\"pause_on_interaction\":\"yes\",\"infinite\":\"yes\",\"speed\":500,\"offset_sid",
+     "slides": 4
+    },
+    {
+     "cls": "elementor-element elementor-element-aa82a4d elementor-widget__width-initial elem",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"8316200\"},{\"slide_title\":\"Slide #1\",\"_id\":\"fbab000\"},{\"slide_title\":\"Slide #1\",\"_id\":\"36b6e7d\"},{\"slide_title\":\"Slide #1\",\"_id\":\"4a04be1\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e084434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"c73e434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e636333\"}],\"slides_to_show\":\"6\",\"image_spacing_custom\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"",
+     "slides": 7
+    },
+    {
+     "cls": "e-n-carousel swiper swiper-initialized swiper-horizontal swiper-ios swiper-backf",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"8316200\"},{\"slide_title\":\"Slide #1\",\"_id\":\"fbab000\"},{\"slide_title\":\"Slide #1\",\"_id\":\"36b6e7d\"},{\"slide_title\":\"Slide #1\",\"_id\":\"4a04be1\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e084434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"c73e434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e636333\"}],\"slides_to_show\":\"6\",\"image_spacing_custom\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"",
+     "slides": 7
+    }
+   ],
+   "smallTapTargets": 14,
+   "domNodes": 1895,
+   "height": 14496
+  }
+ },
+ "desktop": {
+  "timeline": [
+   {
+    "t": 1.1,
+    "covering": []
+   },
+   {
+    "t": 1.1,
+    "covering": []
+   },
+   {
+    "t": 2.2,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 3.2,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 4.4,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 6.0,
+    "covering": [
+     {
+      "share": 100,
+      "id": "",
+      "cls": "gs_preloader",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "t": 8.0,
+    "covering": []
+   },
+   {
+    "t": 11.1,
+    "covering": []
+   },
+   {
+    "t": 15.1,
+    "covering": []
+   },
+   {
+    "t": 20.1,
+    "covering": []
+   }
+  ],
+  "facts": {
+   "title": "Best Pizza in Vista | Grand Slam Pizza | Pizza near me",
+   "titleLen": 54,
+   "desc": "Grand Slam Pizza in Vista serves Chicago tavern style pizza, fresh salads, and wings. Order online for pickup or delivery, or request a catering quote.",
+   "canonical": "https://grandslamvista.com/",
+   "og": 8,
+   "lang": "en-US",
+   "h1": [
+    "THE BEST PIZZA"
+   ],
+   "h2count": 96,
+   "h3count": 27,
+   "h2sample": [
+    "JOIN REWARDS",
+    "GET A FREE MEDIUM PIZZA NOW!!",
+    "SIGN UP & SCORE BIG",
+    "EARN POINTS.",
+    "SCORE MORE.",
+    "EAT PIZZA",
+    "EARN POINTS",
+    "GET REWARDS",
+    "SIGN UP & SCORE BIG",
+    "Join Today!",
+    "NO QUESTIONS ASKED.",
+    "JUST SIGN UP FOR REWARDS."
+   ],
+   "schema": [
+    "Restaurant",
+    "WebSite",
+    "WebPage"
+   ],
+   "images": 106,
+   "noAlt": 42,
+   "telLinks": [],
+   "mapLinks": [],
+   "addressInText": true,
+   "phoneInText": [],
+   "orderLinks": 11,
+   "orderInFirstScreen": [
+    "ORDER NOW -> https://grandslamvista.com/order/"
+   ],
+   "sliders": [
+    {
+     "cls": "elementor-element elementor-element-a4b0982 elementor-widget__width-initial elem",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"a8edbb1\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0254023\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0ebc4ec\"},{\"slide_title\":\"Slide #3\",\"_id\":\"721d5c0\"}],\"slides_to_show\":\"1\",\"slides_to_show_tablet\":\"1\",\"slides_to_show_mobile\":\"1\",\"autoplay\":\"yes\",\"autoplay_speed\":5000,\"pause_on_hover\":\"yes\",\"pause_on_interaction\":\"yes\",\"infinite\":\"yes\",\"speed\":500,\"offset_sid",
+     "slides": 4
+    },
+    {
+     "cls": "e-n-carousel swiper swiper-initialized swiper-horizontal swiper-pointer-events",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"a8edbb1\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0254023\"},{\"slide_title\":\"Slide #2\",\"_id\":\"0ebc4ec\"},{\"slide_title\":\"Slide #3\",\"_id\":\"721d5c0\"}],\"slides_to_show\":\"1\",\"slides_to_show_tablet\":\"1\",\"slides_to_show_mobile\":\"1\",\"autoplay\":\"yes\",\"autoplay_speed\":5000,\"pause_on_hover\":\"yes\",\"pause_on_interaction\":\"yes\",\"infinite\":\"yes\",\"speed\":500,\"offset_sid",
+     "slides": 4
+    },
+    {
+     "cls": "elementor-element elementor-element-aa82a4d elementor-widget__width-initial elem",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"8316200\"},{\"slide_title\":\"Slide #1\",\"_id\":\"fbab000\"},{\"slide_title\":\"Slide #1\",\"_id\":\"36b6e7d\"},{\"slide_title\":\"Slide #1\",\"_id\":\"4a04be1\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e084434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"c73e434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e636333\"}],\"slides_to_show\":\"6\",\"image_spacing_custom\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"",
+     "slides": 7
+    },
+    {
+     "cls": "e-n-carousel swiper swiper-initialized swiper-horizontal swiper-pointer-events",
+     "settings": "{\"carousel_items\":[{\"slide_title\":\"Slide #1\",\"_id\":\"8316200\"},{\"slide_title\":\"Slide #1\",\"_id\":\"fbab000\"},{\"slide_title\":\"Slide #1\",\"_id\":\"36b6e7d\"},{\"slide_title\":\"Slide #1\",\"_id\":\"4a04be1\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e084434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"c73e434\"},{\"slide_title\":\"Slide #1\",\"_id\":\"e636333\"}],\"slides_to_show\":\"6\",\"image_spacing_custom\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"",
+     "slides": 7
+    }
+   ],
+   "smallTapTargets": 37,
+   "domNodes": 1895,
+   "height": 9673
+  }
+ }
+}
