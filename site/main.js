@@ -61,42 +61,144 @@
     done.classList.toggle("is-bad", !ok);
   });
 
-  // build your pizza: works on its own; the 3D pie listens in when it is there
-  var BASE = 17.99, EACH = 2, picked = ["pepperoni"], scene = null;
+  // ---------- menu data, money ----------
+  var DATA = {}; try { DATA = JSON.parse($("menuData").textContent); } catch (e) {}
+  var money = function (n) { return "$" + n.toFixed(2); }, scene = null;
+
+  // ---------- cart: kept on this device only; nothing is sent and nothing is charged ----------
+  var cart = []; try { cart = JSON.parse(localStorage.getItem("gs-cart") || "[]") || []; } catch (e) {}
+  var dlg = $("cart"), list = $("cartList"), toastEl = $("toast"), toastT = 0;
+  function el(tag, cls, text) { var x = doc.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function icon(n) { var sv = doc.createElementNS("http://www.w3.org/2000/svg", "svg"), u = doc.createElementNS("http://www.w3.org/2000/svg", "use"); sv.setAttribute("class", "i"); sv.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#i-" + n); sv.appendChild(u); return sv; }
+  function paintCart() {
+    var n = 0, sum = 0; cart.forEach(function (l) { n += l.qty; sum += l.qty * l.price; });
+    doc.querySelectorAll("[data-cart-count]").forEach(function (b) { b.textContent = n; b.hidden = !n; });
+    doc.querySelectorAll("[data-cart-open]").forEach(function (b) { if (b.id !== "cartbar") b.setAttribute("aria-label", n ? "Open cart, " + n + (n === 1 ? " item" : " items") : "Open cart"); });
+    $("cartbar").hidden = !n; $("cartbarText").textContent = "View cart \u00b7 " + n + (n === 1 ? " item" : " items"); $("cartbarTotal").textContent = money(sum);
+    root.classList.toggle("has-cart", !!n);
+    $("cartEmpty").hidden = !!n; $("cartSum").textContent = money(sum); $("cartClear").hidden = !n; $("cartGo").classList.toggle("is-off", !n);
+    list.textContent = "";
+    cart.forEach(function (l, k) {
+      var li = el("li", "line"), main = el("div", "line__main"), q = el("div", "qty qty--sm"), less = el("button"), more = el("button"), rm = el("button", "line__rm");
+      main.appendChild(el("b", "", l.name)); if (l.note) main.appendChild(el("small", "", l.note)); main.appendChild(el("span", "line__each", money(l.price) + " each"));
+      less.type = more.type = rm.type = "button"; less.dataset.line = more.dataset.line = rm.dataset.line = k; less.dataset.by = "-1"; more.dataset.by = "1"; rm.dataset.by = "0";
+      less.setAttribute("aria-label", "One less " + l.name); more.setAttribute("aria-label", "One more " + l.name); rm.setAttribute("aria-label", "Remove " + l.name);
+      less.appendChild(icon("minus")); more.appendChild(icon("plus")); rm.appendChild(icon("trash"));
+      q.appendChild(less); q.appendChild(el("output", "", l.qty)); q.appendChild(more);
+      li.appendChild(main); li.appendChild(q); li.appendChild(el("b", "line__sum", money(l.qty * l.price))); li.appendChild(rm); list.appendChild(li);
+    });
+  }
+  function saveCart() { try { localStorage.setItem("gs-cart", JSON.stringify(cart)); } catch (e) {} paintCart(); }
+  function toast(text) {
+    toastEl.textContent = ""; toastEl.appendChild(icon("check")); toastEl.appendChild(el("span", "", text));
+    var b = el("button", "", "View cart"); b.type = "button"; b.setAttribute("data-cart-open", ""); toastEl.appendChild(b);
+    toastEl.hidden = false; toastEl.classList.remove("is-in"); void toastEl.offsetWidth; toastEl.classList.add("is-in");
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 4200);
+  }
+  function addLine(key, name, note, price, qty) {
+    var f = null; cart.forEach(function (l) { if (l.key === key) f = l; });
+    if (f) f.qty += qty; else cart.push({ key: key, name: name, note: note, price: price, qty: qty });
+    saveCart(); toast("Added: " + (qty > 1 ? qty + " \u00d7 " : "") + name + (note ? ", " + note.split(" \u00b7 ")[0] : ""));
+    doc.querySelectorAll(".cartbtn, .cartbar").forEach(function (b) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); });
+  }
+  function addItem(id, size, qty) {
+    var it = DATA.items && DATA.items[id]; if (!it) return;
+    if (it.tops) { var sz = DATA.sizes[size == null ? 2 : size]; addLine(id + "|" + sz.name, it.name, sz.name + " \u00b7 " + sz.inch, sz.price, qty || 1); }
+    else addLine(id, it.name, it.note || "", it.price, qty || 1);
+  }
+  function openCart() { if (!dlg) return; if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", ""); }
+  function closeCart() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  if (dlg) {
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeCart(); });      // a tap outside the sheet closes it
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-line]"); if (!b) return; var l = cart[+b.dataset.line], by = +b.dataset.by; if (!l) return;
+      if (by === 0 || l.qty + by < 1) cart.splice(+b.dataset.line, 1); else l.qty += by; saveCart();
+    });
+    $("cartClear").addEventListener("click", function () { cart = []; saveCart(); });
+    paintCart();
+  }
+
+  // ---------- now batting: pick a pizza, turn it, choose a size ----------
+  var deck = { id: "grand-slam", size: 2, qty: 1, view: "angle" }, picks = doc.querySelectorAll(".pick");
+  function deckTops() { var it = DATA.items[deck.id]; return it && it.tops ? it.tops : ["pepperoni"]; }
+  function paintDeck(swap) {
+    var it = DATA.items && DATA.items[deck.id]; if (!it || !$("deckName")) return;
+    $("deckName").textContent = it.name; $("deckDesc").textContent = it.desc; $("deckNum").textContent = it.no;
+    var tag = $("deckTag"); tag.textContent = it.tag; tag.className = "tag " + (it.tcls || "");
+    var on = $("deckOn"); on.textContent = ""; it.on.forEach(function (x) { on.appendChild(el("li", "", x)); });
+    $("deckQty").textContent = deck.qty; $("deckPrice").textContent = money(DATA.sizes[deck.size].price * deck.qty);
+    picks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pick === deck.id)); });
+    if (swap) { var im = $("deckImg"); im.src = "img/" + it.img + "-800.webp"; var st = $("deckStage"); st.classList.remove("swap"); void st.offsetWidth; st.classList.add("swap"); if (scene && target === "deck") scene.build(deckTops()); }
+  }
+  function pick(id) { if (!DATA.items[id] || !DATA.items[id].tops) return; deck.id = id; deck.qty = 1; paintDeck(true); }
+  picks.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.pick); }); });
+  doc.querySelectorAll('input[name="size"]').forEach(function (r) { r.addEventListener("change", function () { deck.size = +r.value; paintDeck(false); }); });
+  doc.querySelectorAll("[data-qty]").forEach(function (b) { b.addEventListener("click", function () { deck.qty = Math.max(1, deck.qty + +b.dataset.qty); paintDeck(false); }); });
+  var viewBtns = doc.querySelectorAll("[data-view]");
+  viewBtns.forEach(function (b) { b.addEventListener("click", function () {
+    deck.view = b.dataset.view; viewBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); if (scene && target === "deck") scene.view(deck.view);
+  }); });
+
+  // ---------- build your pizza: works on its own; the 3D pie listens in when it is there ----------
+  var BASE = DATA.base || 17.99, EACH = DATA.each || 2, picked = ["pepperoni"], target = "stage";
   var tops = doc.querySelectorAll(".top"), total = $("billTotal");
-  function bill() {
-    var k = picked.length; $("billTops").textContent = k + (k === 1 ? " topping" : " toppings"); $("billTopsPrice").textContent = "$" + (k * EACH).toFixed(2);
-    total.textContent = "$" + (BASE + k * EACH).toFixed(2); total.classList.remove("bump"); void total.offsetWidth; total.classList.add("bump");
-    if (scene) scene.build(picked);
+  function bill(first) {
+    var k = picked.length; $("billTops").textContent = k + (k === 1 ? " topping" : " toppings"); $("billTopsPrice").textContent = money(k * EACH);
+    total.textContent = money(BASE + k * EACH); if (!first) { total.classList.remove("bump"); void total.offsetWidth; total.classList.add("bump"); }
+    if (scene && target === "build") scene.build(picked);
   }
   tops.forEach(function (b) { b.addEventListener("click", function () {
     var k = b.dataset.top, on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
     picked = picked.filter(function (x) { return x !== k; }); if (on) picked.push(k); bill();
   }); });
 
+  // ---------- every add, details and cart button on the page ----------
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-add], [data-detail], [data-cart-open], [data-cart-close], #deckAdd, #buildAdd"); if (!a) return;
+    if (a.hasAttribute("data-cart-open")) { openCart(); return; }
+    if (a.hasAttribute("data-cart-close")) { closeCart(); return; }
+    e.preventDefault();
+    if (a.id === "deckAdd") addItem(deck.id, deck.size, deck.qty);
+    else if (a.id === "buildAdd") {
+      var names = picked.map(function (k) { return DATA.topNames[k] || k; });
+      addLine("custom|" + picked.slice().sort().join("+"), "Your pizza", "Large \u00b7 " + (names.length ? names.join(", ") : "cheese only"), BASE + picked.length * EACH, 1);
+    }
+    else if (a.dataset.add) addItem(a.dataset.add);
+    else if (a.dataset.detail) { pick(a.dataset.detail); $("ondeck").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }
+  });
+
   // story chips light up as their toppings land
   var chips = doc.querySelectorAll("#drops a");
   function onStep(step) { chips.forEach(function (a) { a.classList.toggle("is-on", +a.dataset.step <= step); }); }
 
   // the 3D pie: only for visitors picked in <head>, only after the page has loaded and gone quiet
-  function fallback() { root.classList.remove("gl-on", "gl-build"); if (scene) { try { scene.stop(); } catch (e) {} } scene = null; }
+  function fallback() { root.classList.remove("gl-on", "gl-build", "gl-deck"); if (scene) { try { scene.stop(); } catch (e) {} } scene = null; $("views").hidden = true; $("deckHint").hidden = true; }
   function start3d() {
-    var host = $("gl"), bHost = $("glBuild"), stage = $("stage");
+    var hosts = { stage: $("gl"), deck: $("glDeck"), build: $("glBuild") }, stage = $("stage"), seen = { deck: false, build: false }, lastSeen = "";
     performance.mark("gs-load");
-    import("./js/scene.js?v=3").then(function (m) {
+    import("./js/scene.js?v=4").then(function (m) {
       if (!m.supported()) return;
       performance.mark("gs-init");
-      return m.init({ host: host, stage: stage, onStep: onStep, onFail: fallback, onReady: function () { root.classList.add("gl-on"); performance.mark("gs-first-frame"); } });
+      return m.init({ host: hosts.stage, stage: stage, onStep: onStep, onFail: fallback, onReady: function () { root.classList.add("gl-on"); $("views").hidden = false; $("deckHint").hidden = false; performance.mark("gs-first-frame"); } });
     }).then(function (sc) {
-      if (!sc) return; scene = sc; performance.mark("gs-init-done");
-      scene.build(picked); window.__gs = scene;
-      // one canvas: it moves to the builder while the builder is on screen, and back
-      new IntersectionObserver(function (e) {
-        if (!scene) return; var on = e[0].isIntersecting;
-        root.classList.toggle("gl-build", on); scene.mount(on ? bHost : host, on ? "build" : "stage");
-      }, { rootMargin: "-12% 0px -12% 0px" }).observe(bHost);
+      if (!sc) return; scene = sc; performance.mark("gs-init-done"); window.__gs = scene;
+      // one canvas for the whole page: it moves to whichever 3D spot is on screen
+      function place() {
+        var t = seen[lastSeen] ? lastSeen : seen.build ? "build" : seen.deck ? "deck" : "stage"; if (!scene || t === target) return; target = t;
+        root.classList.toggle("gl-build", t === "build"); root.classList.toggle("gl-deck", t === "deck");
+        scene.build(t === "deck" ? deckTops() : picked); scene.view(t === "deck" ? deck.view : "angle"); scene.mount(hosts[t], t === "stage" ? "stage" : "build");
+      }
+      ["deck", "build"].forEach(function (k) {
+        new IntersectionObserver(function (e) { seen[k] = e[e.length - 1].isIntersecting; if (seen[k]) lastSeen = k; place(); }, { rootMargin: "-18% 0px -18% 0px" }).observe(hosts[k]);
+        // drag sideways on the pizza to turn it
+        var box = hosts[k].parentNode, x0 = null;
+        box.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; x0 = e.clientX; });
+        box.addEventListener("pointermove", function (e) { if (x0 == null || !scene || target !== k) return; scene.turn((e.clientX - x0) * 0.011); x0 = e.clientX; });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { box.addEventListener(n, function () { x0 = null; }); });
+      });
     }).catch(fallback);
   }
+  bill(true); paintDeck(false);
   if (root.classList.contains("want3d") && !calm) {
     var kick = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start3d, { timeout: 1500 }); };
     if (doc.readyState === "complete") kick(); else window.addEventListener("load", kick, { once: true });

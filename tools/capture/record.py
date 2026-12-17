@@ -18,15 +18,23 @@ with sync_playwright() as p:
         pg.goto("http://localhost:8800/"); pg.add_style_tag(content="html{scroll-behavior:auto!important}")
         cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92, "maxWidth": w, "maxHeight": h, "everyNthFrame": 1})
         pg.wait_for_function("document.documentElement.classList.contains('gl-on')", timeout=20000); start = time.time() - t0; pg.wait_for_timeout(50); n0 = max(0, len(frames) - 12)
-        pg.wait_for_timeout(4200)                                   # the pitch: fly in, land, steam
+        pg.wait_for_timeout(3600)                                   # the pitch: fly in, land, steam
         top = pg.evaluate("document.getElementById('stage').offsetTop"); span = pg.evaluate("document.getElementById('stage').offsetHeight - innerHeight")
-        pg.evaluate(GLIDE, [top + span * .30, 3200]); pg.wait_for_timeout(1600)      # the pull
-        pg.evaluate(GLIDE, [top + span * .62, 2600]); pg.wait_for_timeout(500)
-        pg.evaluate(GLIDE, [top + span * .93, 4200]); pg.wait_for_timeout(1500)      # toppings land
-        by = pg.evaluate("document.getElementById('build').getBoundingClientRect().top + scrollY") + (0 if not mob else 0)
-        pg.evaluate(GLIDE, [by - (0 if mob else 40), 2200]); pg.wait_for_timeout(1200)
-        for k in ("sausage", "mushroom", "pepper", "olive"): pg.click(f'.top[data-top="{k}"]'); pg.wait_for_timeout(1250)
-        pg.wait_for_timeout(1300); total = time.time() - t0
+        pg.evaluate(GLIDE, [top + span * .30, 2600]); pg.wait_for_timeout(1200)      # the pull
+        pg.evaluate(GLIDE, [top + span * .62, 2000]); pg.wait_for_timeout(300)
+        pg.evaluate(GLIDE, [top + span * .93, 3400]); pg.wait_for_timeout(1100)      # toppings land
+        dy = pg.evaluate("document.getElementById('ondeck').getBoundingClientRect().top + scrollY") - (56 if mob else 60)
+        pg.evaluate(GLIDE, [dy, 1800]); pg.wait_for_timeout(1500)                  # now batting: pick, turn, add
+        pg.click('[data-pick="bases-loaded"]'); pg.wait_for_timeout(1700)
+        pg.click('[data-view="close"]'); pg.wait_for_timeout(1500)
+        pg.click('[data-pick="going-yard"]'); pg.click('[data-view="top"]'); pg.wait_for_timeout(1700)
+        pg.click('[data-view="angle"]'); pg.evaluate("document.getElementById('deckAdd').scrollIntoView({block: 'center', behavior: 'smooth'})"); pg.wait_for_timeout(900)
+        pg.click('#deckAdd'); pg.wait_for_timeout(1300)
+        by = pg.evaluate("document.getElementById('build').getBoundingClientRect().top + scrollY")
+        pg.evaluate(GLIDE, [by - (0 if mob else 40), 1500]); pg.wait_for_timeout(700)
+        for k in ("sausage", "mushroom", "olive"): pg.click(f'.top[data-top="{k}"]'); pg.wait_for_timeout(1000)
+        pg.evaluate("document.getElementById('buildAdd').scrollIntoView({block: 'center', behavior: 'smooth'})"); pg.wait_for_timeout(700)
+        pg.click('#buildAdd'); pg.wait_for_timeout(900); pg.click('.cartbtn'); pg.wait_for_timeout(2200); total = time.time() - t0
         cdp.send("Page.stopScreencast"); pg.wait_for_timeout(200); ctx.close()
         fr = frames[n0:]; d0 = f"{TMP}/{name}"; os.makedirs(d0)
         with open(f"{d0}/list.txt", "w") as f:

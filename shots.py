@@ -27,6 +27,8 @@ try:
             for tag, frac in (("story-pull", 0.27), ("story-toppings", 0.93)):
                 pg.evaluate("(a) => { const s = document.getElementById('stage'); window.scrollTo(0, s.offsetTop + a * (s.offsetHeight - innerHeight)); }", frac)
                 run3d(pg, t, t + 3.5); t += 3.5; pg.wait_for_timeout(500); pg.screenshot(path=str(OUT / f"{name}-{tag}.png"), timeout=120000)
+            pg.evaluate("document.getElementById('ondeck').scrollIntoView({block: 'start'})"); pg.wait_for_timeout(700); pg.click('[data-pick="bases-loaded"]')
+            run3d(pg, t, t + 3); t += 3; pg.wait_for_timeout(400); pg.screenshot(path=str(OUT / f"{name}-ondeck.png"), timeout=120000)
             pg.evaluate("document.getElementById('build').scrollIntoView({block: 'start'})"); pg.wait_for_timeout(700)
             for k in ("mushroom", "olive", "pepper"): pg.click(f'.top[data-top="{k}"]')
             run3d(pg, t, t + 3); t += 3; pg.wait_for_timeout(500); pg.screenshot(path=str(OUT / f"{name}-build.png"), timeout=120000)
@@ -37,7 +39,12 @@ try:
             pg.add_style_tag(content="*{content-visibility:visible!important}.dock{display:none!important}.head{position:static!important}body{padding-bottom:0!important}")
             for y in range(0, pg.evaluate("document.documentElement.scrollHeight"), 500): pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(60)
             pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(400)
-            pg.screenshot(path=str(OUT / f"{name}-full.png"), full_page=True, timeout=120000)
+            # very tall pages are captured in pieces and joined (one picture taller than about 8000 px comes out wrong)
+            from PIL import Image; import io
+            tall = pg.evaluate("document.documentElement.scrollHeight"); whole = Image.new("RGB", (w, tall)); y0 = 0
+            while y0 < tall:
+                hh = min(4000, tall - y0); whole.paste(Image.open(io.BytesIO(pg.screenshot(full_page=True, clip={"x": 0, "y": y0, "width": w, "height": hh}, timeout=120000))), (0, y0)); y0 += hh
+            whole.save(str(OUT / f"{name}-full.png"))
             print(name, "sideways overflow:", over, "| still overflow:", pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), "| height:", pg.evaluate("document.documentElement.scrollHeight"), "| errors:", errs[:3]); ctx.close()
         b.close()
 finally:

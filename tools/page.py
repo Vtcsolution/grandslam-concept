@@ -1,10 +1,12 @@
 """Writes site/index.html. Run after changing copy here: python tools/page.py"""
-import pathlib, re, json
+import pathlib, re, json, html as _h
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 old = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
 SPRITE = re.search(r'<svg width="0" height="0" class="sprite".*?</svg>', old, re.S).group(0)
 if "i-plus" not in SPRITE:
     SPRITE = SPRITE.replace("</svg>", '  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>\n  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8ZM16 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 3-4 3.500 3.500 0 0 1 6 0 2.500 2.500 0 0 1 1 4M9.500 12v5M12.500 12v5"/></symbol>\n</svg>')
+if "i-minus" not in SPRITE:
+    SPRITE = SPRITE.replace("</svg>", '  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>\n  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 10.500h10.300l2-7.500H7"/><circle cx="9.500" cy="19" r="1.400"/><circle cx="17" cy="19" r="1.400"/></symbol>\n  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 12.500h9l1-12.500M10 11v5M14 11v5"/></symbol>\n</svg>')
 BALL = re.search(r'<svg class="brand__ball".*?</svg>', old, re.S).group(0)
 ORDER = "https://grandslamvista.com/order/"; SITE = "https://grandslamvista.com"
 MAPS = "https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Slam+Pizza%2C+1910+Shadowridge+Dr+%23101%2C+Vista%2C+CA+92081"
@@ -29,15 +31,32 @@ cards = "\n".join(f'''      <li class="card reveal" id="{pid}">
           <h3>{name}</h3>
           <p>{desc}</p>
           <p class="card__foot"><span class="price">{price}</span><span class="tag {tcls}">{tag}</span></p>
-          <a class="card__go" href="{ORDER}">Order<span class="sr"> {name}</span>{i("arrow")}</a>
+          <p class="card__act"><a class="btn btn--navy card__add" href="{ORDER}" data-add="{pid}">{i("plus")}Add<span class="sr"> {name} to cart</span></a>{"" if pid == "wings" else f'<a class="card__go" href="#ondeck" data-detail="{pid}">View in 3D<span class="sr">: {name}</span>' + i("arrow") + "</a>"}</p>
         </div>
       </li>''' for n, (pid, img, name, desc, price, tag, tcls, alt) in enumerate(PIES, 1))
 DEALS = [("For two", "", "Double Play", "Small 2-topping pizza, 6 wings or 4 tenders, and 2 pints of select draft beer.", "29"), ("Family", "", "The 4-Bagger", "Medium 2-topping pizza, small garden salad, 4-piece garlic bread and 1 lb of spaghetti.", "39"),
          ("Kickoff", "hot", "Game Day", "Large 2-topping pizza, 8 wings or 6 tenders, and a pitcher of select draft beer.", "49"), ("The crew", "", "Watch Party Pack", "Two large 2-topping pizzas, large garden salad, and 12 wings or 8 tenders.", "69")]
 tickets = "\n".join(f'''      <li class="ticket{" ticket--hot" if hot else ""} reveal">
         <div class="ticket__main"><p class="ticket__for">{who}</p><h3>{name}</h3><p>{what}</p></div>
-        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>{p}<sup>.99</sup></span><a class="ticket__go" href="{ORDER}">Order<span class="sr"> {name}</span></a></div>
+        <div class="ticket__stub"><span class="ticket__price"><sup>$</sup>{p}<sup>.99</sup></span><a class="ticket__go" href="{ORDER}" data-add="deal-{p}">Add<span class="sr"> {name} to cart</span></a></div>
       </li>''' for who, hot, name, what, p in DEALS)
+SIZES = [("Small", "10 in", 16.99), ("Medium", "12 in", 20.99), ("Large", "14 in", 24.99), ("X-Large", "16 in", 28.99)]
+PIE3D = {"grand-slam": (["pepperoni", "sausage", "bacon"], ["Pepperoni", "Sausage", "Canadian bacon", "Chorizo", "House red sauce"]),
+         "bases-loaded": (["pepperoni", "sausage", "bacon", "mushroom", "onion", "pepper"], ["Pepperoni", "Sausage", "Canadian bacon", "Mushroom", "Red onion", "Bell peppers"]),
+         "going-yard": (["mushroom", "onion", "pepper", "olive"], ["Mushrooms", "Red onion", "Garlic", "Bell peppers", "Tomato", "Black olive"]),
+         "barn-burner": (["chicken", "jalapeno", "sausage", "onion"], ["Buffalo sauce", "Chicken", "Jalape\u00f1os", "Chorizo", "Red onion", "Buffalo drizzle"]),
+         "fowl-ball": (["chicken", "onion"], ["BBQ sauce base", "Chicken", "Red onion", "Mozzarella", "BBQ drizzle"])}
+DATA = {"sizes": [{"name": a, "inch": b, "price": c} for a, b, c in SIZES], "items": {}, "base": 17.99, "each": 2}
+for n, (pid, img, name, desc, price, tag, tcls, alt) in enumerate(PIES, 1):
+    it = {"no": n, "name": name, "desc": _h.unescape(desc), "tag": tag, "tcls": tcls, "img": img}
+    if pid in PIE3D: it["tops"], it["on"] = PIE3D[pid]
+    else: it["price"] = 10.99
+    DATA["items"][pid] = it
+for who, hot, name, what, p in DEALS: DATA["items"]["deal-" + p] = {"name": name, "note": "Game-day deal", "price": float(p) + .99}
+DATA["topNames"] = {"pepperoni": "Pepperoni", "sausage": "Sausage", "mushroom": "Mushrooms", "pepper": "Bell peppers", "olive": "Black olives", "onion": "Red onion", "jalapeno": "Jalape\u00f1os"}
+picks = "\n".join(f'          <button type="button" class="pick" data-pick="{pid}" aria-pressed="{"true" if k == 0 else "false"}"><b aria-hidden="true">{k + 1}</b>{PIES[k][2]}</button>' for k, pid in enumerate(PIE3D))
+sizes = "\n".join(f'          <label class="size"><input type="radio" name="size" value="{k}"{" checked" if k == 2 else ""}><span><b>{a}</b><small>{b}</small><em>${c:.2f}</em></span></label>' for k, (a, b, c) in enumerate(SIZES))
+onlist = "".join(f"<li>{x}</li>" for x in PIE3D["grand-slam"][1])
 TOPS = [("pepperoni", "Pepperoni"), ("sausage", "Sausage"), ("mushroom", "Mushrooms"), ("pepper", "Bell peppers"), ("olive", "Black olives"), ("onion", "Red onion"), ("jalapeno", "Jalape&ntilde;os")]
 chips = "\n".join(f'          <button type="button" class="top" data-top="{k}" aria-pressed="{"true" if k == "pepperoni" else "false"}"><span class="top__dot top__dot--{k}" aria-hidden="true"></span>{n}<span class="top__plus" aria-hidden="true">{i("plus")}</span></button>' for k, n in TOPS)
 HOURS = [(1, "Mon", "11:00 am to 8:00 pm"), (2, "Tue", "11:00 am to 8:00 pm"), (3, "Wed", "11:00 am to 8:00 pm"), (4, "Thu", "11:00 am to 8:00 pm"), (5, "Fri", "11:00 am to 9:00 pm"), (6, "Sat", "11:00 am to 9:00 pm"), (0, "Sun", "11:00 am to 8:00 pm")]
@@ -65,7 +84,7 @@ html = f'''<!DOCTYPE html>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-tall-480.avif 480w, img/stadium-tall-820.avif 820w" imagesizes="100vw" media="(max-width: 759px)">
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/stadium-720.avif 720w, img/stadium-1440.avif 1440w" imagesizes="100vw" media="(min-width: 760px)">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F3EEE4'/%3E%3Cpath d='M10 10c3 3 3 9 0 12M22 10c-3 3-3 9 0 12' fill='none' stroke='%23C8201A' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>/* decide before first paint whether this visitor gets the 3D pie or the still picture, so nothing jumps later */
 (function(){{try{{var d=document.documentElement,gl=!!window.WebGL2RenderingContext,n=navigator,
@@ -89,9 +108,9 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
 
 <header class="head" id="top">
   <div class="wrap head__in">
-    <a class="brand" href="#top" aria-label="Grand Slam Pizza · Vista, CA: home">
+    <a class="brand" href="#top">
       {BALL}
-      <span class="brand__name" aria-hidden="true">Grand Slam<span>Pizza &middot; Vista, CA</span></span>
+      <span class="brand__name">Grand Slam<span>Pizza &middot; Vista, CA</span><span class="sr">, home</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#lineup">Menu</a>
@@ -103,6 +122,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
     <div class="head__act">
       <a class="btn btn--ghost head__call" data-call hidden href="#visit">{i("phone")}<span>Call to order</span></a>
       <a class="btn btn--red" href="{ORDER}">{i("bag")}Order Online</a>
+      <button class="cartbtn" type="button" data-cart-open aria-label="Open cart">{i("cart")}<span class="cartbtn__n" data-cart-count hidden>0</span></button>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{i("menu")}</button>
     </div>
   </div>
@@ -194,6 +214,48 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
   </div>
 </section>
 
+<!-- NOW BATTING: pick a pizza, turn it in 3D, choose a size, add it -->
+<section class="deck" id="ondeck" aria-labelledby="deck-h">
+  <div class="wrap deck__in">
+    <div class="deck__stage" id="deckStage">
+      <span class="deck__num" id="deckNum" aria-hidden="true">1</span>
+      <picture class="deck__still"><img id="deckImg" src="img/pie-grand-slam-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></picture>
+      <div class="deck__gl" id="glDeck" aria-hidden="true"></div>
+      <div class="views" id="views" role="group" aria-label="3D view" hidden>
+        <button type="button" data-view="angle" aria-pressed="true">Angle</button>
+        <button type="button" data-view="top" aria-pressed="false">Top</button>
+        <button type="button" data-view="close" aria-pressed="false">Close up</button>
+      </div>
+      <p class="deck__hint" id="deckHint" hidden>Drag to turn</p>
+    </div>
+    <div class="deck__panel">
+      <p class="eyebrow">Now batting</p>
+      <div class="picks" role="group" aria-label="Choose a pizza">
+{picks}
+      </div>
+      <h2 id="deck-h" aria-live="polite"><span id="deckName">Grand Slam</span></h2>
+      <p class="deck__meta"><span class="tag tag--red" id="deckTag">Meat lover's</span></p>
+      <p class="deck__desc" id="deckDesc">{PIES[0][3]}</p>
+      <ul class="deck__on" id="deckOn" aria-label="On this pizza">{onlist}</ul>
+      <fieldset class="sizes">
+        <legend>Choose a size</legend>
+        <div class="sizes__row">
+{sizes}
+        </div>
+      </fieldset>
+      <div class="deck__buy">
+        <div class="qty" role="group" aria-label="How many">
+          <button type="button" data-qty="-1" aria-label="One less">{i("minus")}</button>
+          <output id="deckQty" aria-live="polite">1</output>
+          <button type="button" data-qty="1" aria-label="One more">{i("plus")}</button>
+        </div>
+        <a class="btn btn--red btn--lg deck__add" id="deckAdd" href="{ORDER}">{i("cart")}Add to cart<b id="deckPrice">$24.99</b></a>
+      </div>
+      <p class="fine">Sample prices. The 3D pizza shows the main toppings, not every one.</p>
+    </div>
+  </div>
+</section>
+
 <!-- BUILD YOUR PIZZA -->
 <section class="sec build" id="build" aria-labelledby="build-h">
   <div class="wrap build__in">
@@ -213,7 +275,8 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
         <p class="bill__line"><span id="billTops">1 topping</span><span id="billTopsPrice">$2.00</span></p>
         <p class="bill__total"><span>Your pizza</span><b id="billTotal">$19.99</b></p>
       </div>
-      <a class="btn btn--red btn--lg build__go" href="{ORDER}">{i("bag")}Order this pizza</a>
+      <a class="btn btn--red btn--lg build__go" id="buildAdd" href="{ORDER}">{i("cart")}Add to cart</a>
+      <a class="build__now" href="{ORDER}">Or order this pizza now{i("arrow")}</a>
       <p class="fine">Sample prices. You pick the same toppings on the order page.</p>
     </div>
   </div>
@@ -354,6 +417,24 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
   </div>
 </footer>
 
+<!-- cart: opened by the visitor, never by itself -->
+<button class="cartbar" id="cartbar" type="button" data-cart-open hidden>{i("cart")}<span id="cartbarText">View cart</span><b id="cartbarTotal">$0.00</b></button>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="cart__in">
+    <header class="cart__head"><h2 id="cart-h">Your order</h2><button type="button" class="cart__x" data-cart-close aria-label="Close cart">{i("close")}</button></header>
+    <p class="cart__empty" id="cartEmpty">Your cart is empty. Pick a pizza from The Lineup or build your own.</p>
+    <ul class="cart__list" id="cartList"></ul>
+    <footer class="cart__foot">
+      <p class="cart__sum"><span>Subtotal</span><b id="cartSum">$0.00</b></p>
+      <a class="btn btn--red btn--lg cart__go" id="cartGo" href="{ORDER}">{i("bag")}Checkout</a>
+      <p class="fine">Sample prices. This concept does not take payment: checkout continues on the restaurant's order page.</p>
+      <button type="button" class="cart__clear" id="cartClear">Empty the cart</button>
+    </footer>
+  </div>
+</dialog>
+<script type="application/json" id="menuData">{json.dumps(DATA, ensure_ascii=False)}</script>
+
 <!-- phones: the three things people came for, always in reach -->
 <nav class="dock" aria-label="Quick actions">
   <a class="dock__main" href="{ORDER}">{i("bag")}Order</a>
@@ -362,7 +443,7 @@ d.className+=" js"+(gl&&!low&&!matchMedia("(prefers-reduced-motion: reduce)").ma
   <a href="{MAPS}" rel="noopener">{i("pin")}Directions</a>
 </nav>
 
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>
 '''

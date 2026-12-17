@@ -18,13 +18,13 @@ td small { color: #4a5568; font-weight: 400; }
 h2 { font: 700 9pt/1 "Barlow Condensed"; letter-spacing: .16em; text-transform: uppercase; color: #c8201a; margin: 8px 0 4px; }
 ul.keep { margin: 0; padding-left: 16px; font-size: 9.4pt; line-height: 1.38; columns: 2; column-gap: 22px; } ul.keep li { break-inside: avoid; margin-bottom: 2px; }
 </style></head><body><div class="page">
-<header><div><p class="eyebrow">Concept redesign · Homepage · Version 3</p><h1>Grand Slam Pizza: Before vs After</h1></div><p class="by">Greatodeal<br>December 2026</p></header>
+<header><div><p class="eyebrow">Concept redesign · Homepage · Version 4</p><h1>Grand Slam Pizza: Before vs After</h1></div><p class="by">Greatodeal<br>December 2026</p></header>
 <div class="top">
   <div>
-    <p class="lead">The current site has a strong brand. What costs it orders is speed: on a phone a loading screen covers the page for the first seven seconds, and Order sits inside the menu. The concept keeps the brand, adds a live 3D pizza, and still loads about three times faster.</p>
+    <p class="lead">The current site has a strong brand. What costs it orders is speed: on a phone a loading screen covers the page for the first seven seconds, and Order sits inside the menu. The concept keeps the brand, adds a live 3D pizza and a cart, and still loads almost three times faster.</p>
     <dl class="nums">
-      <div class="num"><dt>Phone speed score</dt><dd>34 → 98<small>Lighthouse Performance, out of 100</small></dd></div>
-      <div class="num"><dt>Main content shows in</dt><dd>7.0 → 2.3 s<small>same simulated slow 4G phone</small></dd></div>
+      <div class="num"><dt>Phone speed score</dt><dd>34 → 94<small>Lighthouse Performance, out of 100</small></dd></div>
+      <div class="num"><dt>Main content shows in</dt><dd>7.0 → 2.5 s<small>same simulated slow 4G phone</small></dd></div>
       <div class="num"><dt>Taps to reach ordering</dt><dd>2 → 1<small>from the first phone screen</small></dd></div>
     </dl>
   </div>
@@ -34,15 +34,15 @@ ul.keep { margin: 0; padding-left: 16px; font-size: 9.4pt; line-height: 1.38; co
 <table>
 <thead><tr><th>Measured</th><th>Current site</th><th>Concept, with the 3D on</th></tr></thead>
 <tbody>
-<tr><td>Performance score, phone</td><td>34 <small>(runs: 34, 36, 29)</small></td><td><b>98</b> <small>(runs: 98, 97, 98)</small></td></tr>
-<tr><td>Performance score, computer</td><td>43 <small>(50, 41, 43)</small></td><td><b>100</b> <small>(100, 99, 100)</small></td></tr>
+<tr><td>Performance score, phone</td><td>34 <small>(runs: 34, 36, 29)</small></td><td><b>94</b> <small>(runs: 97, 94, 86)</small></td></tr>
+<tr><td>Performance score, computer</td><td>43 <small>(50, 41, 43)</small></td><td><b>99</b> <small>(90, 99, 99)</small></td></tr>
 <tr><td>Accessibility score</td><td>96 phone, 93 computer</td><td><b>100</b> on both</td></tr>
 <tr><td>Best practices score</td><td>79 phone, 78 computer</td><td><b>100</b> on both</td></tr>
 <tr><td>SEO score</td><td>92</td><td><b>100</b> <small>when search engines are allowed in; the concept itself is kept out of search on purpose, which scores 63</small></td></tr>
-<tr><td>Main content visible, phone</td><td>7.0 s</td><td><b>2.3 s</b></td></tr>
-<tr><td>Page ready to use, phone</td><td>15.5 s</td><td><b>2.3 s</b></td></tr>
-<tr><td>Time the page is frozen while loading, phone</td><td>1.8 s</td><td><b>0 s</b> <small>the 3D runs in the background</small></td></tr>
-<tr><td>Page weight, phone</td><td>2,779 KB in 150 files</td><td><b>393 KB</b> in 13 files <small>(138 KB of that is the 3D)</small></td></tr>
+<tr><td>Main content visible, phone</td><td>7.0 s</td><td><b>2.5 s</b></td></tr>
+<tr><td>Page ready to use, phone</td><td>15.5 s</td><td><b>2.5 s</b></td></tr>
+<tr><td>Time the page is frozen while loading, phone</td><td>1.8 s</td><td><b>0.2 s</b> <small>the 3D runs in the background</small></td></tr>
+<tr><td>Page weight, phone</td><td>2,779 KB in 150 files</td><td><b>400 KB</b> in 13 files <small>(138 KB of that is the 3D)</small></td></tr>
 <tr><td>Loading screen over the page</td><td>Until 7.3 to 8.2 s</td><td><b>None</b></td></tr>
 <tr><td>Order button on the first phone screen</td><td>None; it is inside the menu</td><td><b>Two</b>: Order Online and the fixed bottom bar</td></tr>
 <tr><td>Moving slider in the hero</td><td>4 slides, changes every 5 s</td><td><b>None</b>; one fixed message</td></tr>
@@ -52,7 +52,8 @@ ul.keep { margin: 0; padding-left: 16px; font-size: 9.4pt; line-height: 1.38; co
 <li>Navy, red and cream, the game-day mood, and "So good it's going, going, gone".</li>
 <li>The Lineup, the deals, rewards and the beer club, with the same names.</li>
 <li>New: a 3D pizza that is pitched in, a slice pull and toppings as you scroll.</li>
-<li>New: Build your pizza, with a live price and one button to order.</li>
+<li>New: pick any Lineup pizza, turn it in 3D, choose a size and add it to a cart.</li>
+<li>New: Build your pizza, with a live price, straight into the cart.</li>
 <li>New: a fixed phone bar with Order, Call and Directions (Call shows once the number is confirmed).</li>
 <li>Rewards is a slim banner and one section. No pop-ups.</li>
 </ul>

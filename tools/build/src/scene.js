@@ -19,18 +19,18 @@ export async function init(opt) {
 
   // on the page itself: used for the capture tools, and where a worker cannot draw
   async function onPage() {
-    const m = await import('./scene-core.js?v=3');
+    const m = await import('./scene-core.js?v=4');
     return m.create(Object.assign(env(), { canvas, post: onMsg, clock: () => (typeof window.__gsNow === 'function' ? window.__gsNow() : null) }));
   }
   function inWorker() {
     return new Promise((done, bad) => {
-      const off = canvas.transferControlToOffscreen(), w = new Worker(new URL('./scene-worker.js?v=3', import.meta.url));
+      const off = canvas.transferControlToOffscreen(), w = new Worker(new URL('./scene-worker.js?v=4', import.meta.url));
       const send = (m) => w.postMessage(m); let up = false;
       w.onerror = () => { if (!up) bad(new Error('worker')); };
       w.onmessage = (e) => {
         const m = e.data;
         if (m.inited) { up = true; done({ mount: (mo, W, H) => send({ t: 'mount', mode: mo, W, H }), size: (W, H, dpr, vw) => send({ t: 'size', W, H, dpr, vw }), p: (v) => send({ t: 'p', v }),
-          run: (on) => send({ t: 'run', on }), build: (list) => send({ t: 'build', list }), restart: () => send({ t: 'restart' }), frame() {}, info: () => { send({ t: 'info' }); return info; } }); }
+          run: (on) => send({ t: 'run', on }), build: (list) => send({ t: 'build', list }), restart: () => send({ t: 'restart' }), view: (n) => send({ t: 'view', n }), turn: (d) => send({ t: 'turn', d }), frame() {}, info: () => { send({ t: 'info' }); return info; } }); }
         else if (m.fail === 'nogl' && !up) { w.terminate(); bad(new Error('nogl')); }
         else onMsg(m);
       };
@@ -58,7 +58,7 @@ export async function init(opt) {
       host = el; mode = m; el.appendChild(canvas); io.observe(el); ro.observe(el);
       const d = dims(); core.mount(m, d.W, d.H); pushP();
     },
-    build: (list) => core.build(list), restart: () => core.restart(),
+    build: (list) => core.build(list), restart: () => core.restart(), view: (n) => core.view(n), turn: (d) => core.turn(d),
     frame() { pushP(); core.frame(); },
     play() { seen = true; pushRun(); }, stop() { core.run(false); },
     info: () => core.info(),

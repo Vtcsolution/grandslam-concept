@@ -202,7 +202,11 @@ const TOPPINGS = {
   olive: { n: 14, gap: 0.13, y: 0.014, geo: () => new TorusGeometry(0.03, 0.015, 8, 16).rotateX(Math.PI / 2), mat: () => new MeshStandardMaterial({ color: 0x17120f, roughness: 0.22 }) },
   onion: { n: 12, gap: 0.14, y: 0.008, geo: () => new TorusGeometry(0.074, 0.0075, 6, 26, 3.5).rotateX(Math.PI / 2), mat: () => new MeshStandardMaterial({ color: 0x9a3f82, roughness: 0.4 }) },
   jalapeno: { n: 12, gap: 0.13, y: 0.012, geo: () => new TorusGeometry(0.033, 0.013, 8, 16).rotateX(Math.PI / 2), mat: () => new MeshStandardMaterial({ color: 0x7dbb2e, roughness: 0.36 }) },
+  chicken: { n: 13, gap: 0.14, y: 0.02, geo: () => new IcosahedronGeometry(0.05, 0).scale(1.15, 0.5, 0.85), mat: () => new MeshStandardMaterial({ color: 0xe6c592, roughness: 0.8, flatShading: true }) },
+  bacon: { n: 11, gap: 0.15, y: 0.008, geo: () => new CylinderGeometry(0.078, 0.078, 0.012, 20), mat: () => new MeshStandardMaterial({ color: 0xd88474, roughness: 0.55 }) },
 };
+// camera views for the builder and the menu showcase
+const VIEWS = { angle: { el: 0.98, fit: 1, oy: 0 }, top: { el: 1.5, fit: 0.9, oy: 0 }, close: { el: 0.46, fit: 0.62, oy: -0.05 } };
 // the scroll story adds these as you go down; each step points at one menu card
 const STORY = [['mushroom', 'pepper'], ['sausage'], ['olive', 'onion'], ['jalapeno']];
 
@@ -305,7 +309,7 @@ export async function create(env) {
   const M = new Matrix4(), Q = new Quaternion(), E = new Euler(), V = new Vector3(), S = new Vector3(), SL = new Matrix4(), TMP = new Matrix4(), UP = new Vector3(0, 1, 0);
 
   function setTop(name, on, instant) { const t = tops[name]; if (t.on === on && !instant) return; t.on = on; t.t0 = instant ? -99 : T; if (instant) t.items.forEach((it) => { it.a = on ? 1 : 0; }); dirty = true; }
-  let dirty = true, warming = true;
+  let dirty = true, warming = true, view = 'angle', hold = 0;
   function writeTops(dt) {
     SL.makeTranslation(pullDir.x * 0.62 * pull, 0.1 * Math.sin(Math.PI * Math.min(1, pull)) + 0.02 * pull, pullDir.z * 0.62 * pull);
     wedges[PULL].matrix.copy(SL); wedges[PULL].matrixAutoUpdate = false;
@@ -355,10 +359,10 @@ export async function create(env) {
     if (Math.abs(wantPull - pull) > 0.0005) { pull = wantPull; dirty = true; }
     if (mode === 'stage' && step !== story) { story = step; STORY.forEach((g, i) => g.forEach((n) => setTop(n, i <= step))); env.post({ step }); }
     if (dirty) writeTops(dt);
-    spin += dt * (mode === 'build' ? 0.16 : 0.05) * (1 - pull); rig.rotation.y = spin;
+    spin += dt * (mode === 'build' ? 0.16 : 0.05) * (1 - pull) * (t < hold ? 0 : 1); rig.rotation.y = spin;
     // camera: hero -> low and close for the pull -> high for the toppings
     let az, el, fit, ox, oy;
-    if (mode === 'build') { az = 0.4; el = 0.98; fit = ph ? 2.75 : 3.4; ox = 0; oy = 0; }
+    if (mode === 'build') { const v = VIEWS[view] || VIEWS.angle; az = 0.4; el = v.el; fit = (ph ? 2.75 : 3.4) * v.fit; ox = 0; oy = v.oy; }
     else {
       const a = smooth(0.06, 0.3, pS), b = smooth(0.5, 0.7, pS);
       az = lerp(lerp(0.62, -0.75, a), 0.25, b) + Math.sin(T * 0.21) * 0.03; el = lerp(lerp(0.66, 0.4, a), 1.12, b);
@@ -410,6 +414,8 @@ export async function create(env) {
     run(on) { wantRun = on; on ? play() : stop(); },
     build(list) { buildSet = new Set(list); if (mode === 'build') for (const name in tops) setTop(name, buildSet.has(name)); },
     restart() { t0 = now(); },
+    view(n) { view = n; },
+    turn(d) { spin += d; hold = now() + 2.2; },
     frame,
     info: () => ({ slow, strikes, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
   };
